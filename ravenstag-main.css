@@ -863,16 +863,28 @@ li.blurb.reading h4.viewed:after {
 }
 .favorite a.tag { position: relative; z-index: 1; }
 
-/* Comment box: one frame and one centered column. The picture, the
-   text box and the button share the same width, so the whole box is
-   symmetrical. Hannibal and the tablet sit between "Comment as" and the
-   note about plain text. To resize the picture, change the 15em height;
-   to move the crop, change the 40%. */
+/* Comment box: one frame and one centered column. The writing area
+   itself carries the picture: Hannibal and the tablet sit behind your
+   words under a dark veil, so typing stays easy to read. The writing
+   area is cut to the picture's exact shape, so nothing is cropped or
+   stretched, and it grows and shrinks with the screen.
+
+   TO SET THE SHAPE: the 56.25% in the padding-top line below is the
+   picture's height divided by its width, times 100. A 1920 x 1080
+   picture is 56.25%; 1200 x 900 is 75%; 1000 x 1000 is 100%.
+   TO CHANGE THE VEIL: the .72 below (higher = darker and the picture
+   fainter; try .6 for a stronger picture).
+   TO CHANGE HOW WIDE THE BOX GETS on big screens: the 46em in the first
+   rule below. The whole box is capped there so the writing area does
+   not become taller than the screen. */
 #add_comment_placeholder form {
   background: #1a0e12 !important;
   border: 1px solid #6b5530 !important;
   box-shadow: none !important;
   box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
   outline: 0 !important;
   padding: 1em !important;
   text-align: center !important;
@@ -901,25 +913,34 @@ li.blurb.reading h4.viewed:after {
   text-align: center !important;
 }
 #add_comment_placeholder :has(> a.help) { display: block !important; }
-#add_comment_placeholder :has(> a.help):before {
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/comment-box.png");
-  background-position: center 40%;
-  background-repeat: no-repeat;
-  background-size: cover;
-  border: 1px solid #6b5530;
-  box-sizing: border-box;
-  content: "";
-  display: block;
-  height: 15em;
-  margin: 0 0 .8em;
-  width: 100%;
+
+/* The shape box: its height is a percent of its width, so it always
+   matches the picture. Anything else in this paragraph (the "characters
+   left" counter) drops just below the box, in the room left under it. */
+#add_comment_placeholder :has(> textarea) {
+  height: 0 !important;
+  margin-bottom: 2.2em !important;
+  padding-bottom: 0 !important;
+  padding-top: 56.25% !important;
+  position: relative !important;
 }
 #add_comment_placeholder textarea {
+  background-color: #060406 !important;
+  background-image: linear-gradient(rgba(6, 4, 6, .72), rgba(6, 4, 6, .72)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/comment-box.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100%, contain !important;
   border: 1px solid #6b5530 !important;
+  bottom: 0 !important;
   box-sizing: border-box !important;
   display: block !important;
-  margin: 0 auto !important;
+  height: 100% !important;
+  left: 0 !important;
+  margin: 0 !important;
   max-width: 100% !important;
+  position: absolute !important;
+  text-align: left !important;
+  top: 0 !important;
   width: 100% !important;
 }
 #add_comment_placeholder textarea:focus { border-color: #c6a769 !important; }
