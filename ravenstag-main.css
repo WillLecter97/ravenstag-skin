@@ -276,7 +276,7 @@ hr {
    longer sits behind the link text. */
 #footer:after {
   clear: both;
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/footer-stag.png");
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/footer-stag.png");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: auto 10em;
@@ -537,11 +537,11 @@ dl.meta dd { color: #d0c5b3; }
   width: 2em;
 }
 #workskin .preface h2.title:before {
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/title-left.png");
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/title-left.png");
   left: .1em;
 }
 #workskin .preface h2.title:after {
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/title-right.png");
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/title-right.png");
   right: .1em;
 }
 #workskin .preface .byline {
@@ -742,7 +742,7 @@ li.blurb.reading h4.viewed {
   position: relative;
 }
 li.blurb.reading h4.viewed:after {
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/clock.png");
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/clock.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -758,7 +758,7 @@ li.blurb.reading h4.viewed:after {
 
 /* Footer: the clock in the bottom-left corner, away from the stag. */
 #footer:before {
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/clock.png");
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/clock.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -850,7 +850,7 @@ li.blurb.reading h4.viewed:after {
   position: relative;
 }
 .favorite:after {
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/favorites.png");
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/favorites.png");
   background-position: right bottom;
   background-repeat: no-repeat;
   background-size: contain;
@@ -902,7 +902,7 @@ li.blurb.reading h4.viewed:after {
 }
 #add_comment_placeholder :has(> a.help) { display: block !important; }
 #add_comment_placeholder :has(> a.help):before {
-  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/comment-box.png");
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/comment-box.png");
   background-position: center 40%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -944,7 +944,7 @@ li.blurb.reading h4.viewed:after {
    .74 in BOTH places; for less, raise it. */
 #modal .content {
   background-color: #1a0e12 !important;
-  background-image: linear-gradient(rgba(26, 14, 18, .74), rgba(26, 14, 18, .74)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/popup-bg.jpeg") !important;
+  background-image: linear-gradient(rgba(26, 14, 18, .74), rgba(26, 14, 18, .74)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/popup-bg.jpeg") !important;
   background-position: center top !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
