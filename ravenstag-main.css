@@ -1,0 +1,1034 @@
+/* ==================================================================
+   RAVENSTAG
+   A dark, dressed-for-dinner skin for the Archive of Our Own.
+   Hannibal edition: wine-black, brass, bone, and a little blood.
+
+   INSTALL (two skins: this one, plus the phone header add-on)
+   Preferences > Skins > Create Site Skin. Paste everything into the
+   CSS box. Under Advanced, make sure "Default" is listed as a parent
+   skin (without it the site loses its layout). Submit. Do NOT press
+   Use yet: next set up the add-on skin "Ravenstag Mobile" (see
+   ravenstag-mobile-header.css) and press Use on that one. It has this
+   skin as its parent, so you get both. Without the add-on, phones
+   would get the wide desktop banner.
+
+   PALETTE
+   ground  #12080b  page              garnet  #6f1a28  deep accents
+   cellar  #1a0e12  cards, panels     claret  #a8283b  hover edges
+   smoke   #2a161c  buttons           brass   #c6a769  links, labels
+   line    #35222a  hairlines         bone    #e6dac6  headings
+   ash     #d0c5b3  body text         fern    #8aa392  fandoms, notices
+   amber   #e08a3c  warnings (kept apart from the red ship pills)
+   dim brass #8e7b52  the small italic show labels (section 7b)
+
+   TYPE
+   A Didone (Didot, Bodoni) for page headings and the title page of a
+   work. Titles in work listings use the sturdier old-style serif so
+   they stay readable on dark. The site name
+   in the masthead is engraved-style caps (Trajan or Cinzel, falling
+   back to Palatino). An old-style serif for everything else. Labels
+   are italic, never shouted. AO3 skins generally cannot load web
+   fonts, so these only show on devices that have them (Apple devices
+   do); elsewhere you get Georgia or the default serif.
+
+   The psi is antlers, and also psychiatry. Both on theme. It sits
+   under the author's name on the title page.
+
+   MAINTENANCE NOTES
+   - About 170 declarations use !important. That is deliberate: AO3's
+     own header, search and footer rules (checked against AO3
+     v1.20.0.1) are more specific than a plain override, so without
+     !important they win and the styling is lost. Only remove one if
+     you then check it in Preview.
+   - Section 9 is the desktop header (a banner drawn in CSS). The
+     phone header, with the picture, lives in the separate add-on skin
+     "Ravenstag Mobile" (ravenstag-mobile-header.css). If you change a
+     header property here, check that the add-on still resets it,
+     because the add-on overrides this section on phones.
+   - The footer stag needs clear: both, and a top padding about 1.3em
+     taller than the picture. Change the picture height and the
+     padding together.
+   - To find out what a rule affects, comment out one section at a
+     time and look at Preview.
+   ================================================================== */
+
+
+/* 1. FOUNDATION ---------------------------------------------------- */
+
+html { background: #12080b; }
+
+body {
+  background: #12080b;
+  color: #d0c5b3;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+#outer, #inner, #main {
+  background: transparent !important;
+  color: #d0c5b3;
+}
+
+h1, h2, h3, h4, h5, h6, .heading { color: #e6dac6; }
+
+h1, h2, #header .heading, #workskin .preface .title {
+  font-family: Didot, "Bodoni MT", "Bodoni 72", "Playfair Display", "Hoefler Text", Baskerville, Georgia, serif;
+  font-weight: normal;
+  letter-spacing: .02em;
+}
+
+::selection { background: #6f1a28; color: #fff3d6; }
+
+a:link { color: #c6a769; }
+a:visited { color: #8b7d66; }
+a:hover, a:focus, a:active { color: #f3e5c3; text-decoration: underline; }
+
+/* Scene breaks inside stories: a short claret rule. */
+hr {
+  background: #a8283b;
+  border: 0;
+  height: 1px;
+  margin: 2em auto;
+  width: 5em;
+}
+
+.userstuff p { line-height: 1.7; }
+
+
+/* 2. MASTHEAD AND NAVIGATION --------------------------------------- */
+
+#header {
+  background: #12080b !important;
+  border-bottom: 1px solid #6b5530 !important;
+  margin: 0 auto !important;
+  max-width: 44em;
+  padding: 0 !important;
+  position: relative;
+}
+
+#header .heading a:link, #header .heading a:visited {
+  color: #c22b3d !important;
+}
+#header .heading a:hover {
+  color: #e0485c !important;
+  text-decoration: none;
+}
+#header .heading sup { display: none !important; }
+
+#header .navigation > li > a:link,
+#header .navigation > li > a:visited,
+#header .navigation > li > button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #f3e5c3 !important;
+  letter-spacing: .03em;
+  text-shadow: none !important;
+}
+#header .navigation > li > a:hover,
+#header .navigation > li > a:focus,
+#header .navigation > li:hover > a,
+#header .navigation > li.open > a {
+  background: rgba(111, 26, 40, .6) !important;
+  border-color: #c6a769 !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+/* Greeting: a slim strip across the top of the art. */
+#header #greeting, #header #login {
+  background: rgba(18, 8, 11, .72) !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: .1em .6em !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  z-index: 5;
+}
+#greeting:after, #login:after {
+  clear: both;
+  content: "";
+  display: block;
+}
+#header #greeting ul.navigation, #header #login ul.navigation {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#header #greeting .navigation > li > a, #header #login .navigation > li > a {
+  padding-bottom: .1em !important;
+  padding-top: .1em !important;
+}
+#header img.icon {
+  background: #725b32 !important;
+  border: 1px solid #6b5530 !important;
+  border-radius: 3px;
+}
+/* AO3's default icon is a white square; same brass recolor as the
+   comment avatars (see section 6). */
+#header img[src*="iconsets/default"],
+#header img[src*="icon_user"] {
+  filter: invert(1) contrast(.4) sepia(1) saturate(2);
+}
+
+/* Menu band: dark wine with a brass hairline, so the art stays the
+   loudest thing. To recolor it, swap the three hex values (dark,
+   light, dark). */
+#header ul.primary {
+  background: linear-gradient(100deg, #260e15, #3f1621 50%, #260e15) !important;
+  border: 0 !important;
+  border-top: 1px solid #6b5530 !important;
+  clear: both;
+  float: none !important;
+  margin: 0 !important;
+  padding: .15em .4em !important;
+  text-align: center !important;
+  width: auto !important;
+}
+/* Fandoms / Browse / Search / About are centered. The search box row
+   keeps its own place. */
+#header ul.primary > li:not(.search) {
+  display: inline-block !important;
+  float: none !important;
+}
+#header ul.primary:after {
+  clear: both;
+  content: "";
+  display: block;
+}
+/* The search box and button: one row, centered together. */
+#header ul.primary li.search {
+  clear: both !important;
+  display: block !important;
+  float: none !important;
+  padding: .1em 0 !important;
+  text-align: center !important;
+  width: auto !important;
+}
+#header .search form, #header .search fieldset, #header .search p {
+  float: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+  width: auto !important;
+}
+#header .search span.submit, #header .search .actions {
+  display: inline-block !important;
+  float: none !important;
+  vertical-align: middle !important;
+}
+
+/* A compact search box and button. To change the height, edit the two
+   1.9em values. Keep the font at 16px so iPhone Safari does not zoom
+   in when you tap the box. */
+#header .search input.text, #header #site_search {
+  border-radius: 1em !important;
+  box-sizing: border-box !important;
+  display: inline-block !important;
+  float: none !important;
+  font-size: 16px !important;
+  height: 1.9em !important;
+  padding: 0 .9em !important;
+  vertical-align: middle !important;
+  width: 11.5em !important;
+}
+#header .search input.button, #header .search input[type="submit"] {
+  box-sizing: border-box !important;
+  float: none !important;
+  font-size: 16px !important;
+  height: 1.9em !important;
+  margin: 0 0 0 .4em !important;
+  padding: 0 1em !important;
+  vertical-align: middle !important;
+}
+
+#header ul.menu, .dropdown .menu {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .6) !important;
+  color: #d0c5b3 !important;
+}
+#header ul.menu li, .dropdown .menu li { background: transparent !important; }
+#header ul.menu li a:link, #header ul.menu li a:visited,
+.dropdown .menu li a:link, .dropdown .menu li a:visited {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #dccfae !important;
+}
+#header ul.menu li a:hover, #header ul.menu li a:focus,
+.dropdown .menu li a:hover, .dropdown .menu li a:focus {
+  background: #2e1219 !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+#footer {
+  background: transparent !important;
+  border-top: 1px solid #6b5530 !important;
+  color: #8e8276 !important;
+  position: relative;
+}
+/* The stag figure sits above the sign-off. To swap the picture,
+   change the link below. To resize the figure, change the 10em
+   (picture height) and keep the top padding about 1.3em larger than
+   it.
+   clear: both drops the stag below the footer columns, so it no
+   longer sits behind the link text. */
+#footer:after {
+  clear: both;
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/footer-stag.png");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: auto 10em;
+  content: "Bon appétit.";
+  display: block;
+  padding: 11.3em 0 1.5em;
+  color: #8e8276;
+  font-style: italic;
+  text-align: center;
+}
+#footer a:link, #footer a:visited {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #8e8276 !important;
+}
+#footer a:hover, #footer a:focus {
+  background: transparent !important;
+  color: #f3e5c3 !important;
+}
+
+
+/* 3. BUTTONS AND FIELDS -------------------------------------------- */
+
+.actions a:link, .actions a:visited, a.action:link, a.action:visited,
+button, .actions button,
+input[type="submit"], input[type="reset"], input[type="button"] {
+  background: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  border-radius: 2px;
+  box-shadow: none !important;
+  color: #dccfae !important;
+  font-family: inherit;
+  text-shadow: none !important;
+}
+
+.actions a:hover, .actions a:focus, a.action:hover, a.action:focus,
+button:hover, button:focus,
+input[type="submit"]:hover, input[type="submit"]:focus,
+input[type="reset"]:hover, input[type="button"]:hover {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+/* The small up-arrow button beside the letter headings on the fandom
+   pages is a link inside span.action (singular), which the rules above
+   do not reach. AO3 puts a white frame on the span AND styles the link,
+   so it looked like a button inside a button. The span goes bare and
+   the link gets the dark button look. */
+span.action, li.action, div.action, p.action {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.action a:link, .action a:visited {
+  background: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  border-radius: 2px;
+  box-shadow: none !important;
+  color: #dccfae !important;
+  display: inline-block;
+  padding: .05em .55em;
+  text-decoration: none;
+  text-shadow: none !important;
+}
+.action a:hover, .action a:focus {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+.actions a.current, .actions li.current > a, .actions .current a, .pagination .current {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+input, textarea, select {
+  background: #0c0508 !important;
+  border: 1px solid #4a2d36 !important;
+  border-radius: 2px;
+  color: #e6dac6 !important;
+  font-family: inherit;
+}
+input[type="checkbox"], input[type="radio"] {
+  background: transparent !important;
+  border: 0 !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #c6a769 !important;
+  outline: 1px solid #c6a769;
+}
+option { background: #1a0e12; color: #e6dac6; }
+
+fieldset {
+  background: transparent !important;
+  border: 1px solid #35222a !important;
+}
+legend { color: #c6a769; font-style: italic; }
+/* The tab on each fieldset (About, CSS, Conditions...). AO3 paints it a
+   white box with a shadow. Here it is a dark plate with a brass edge.
+   Hidden screen-reader legends (.landmark) are left alone. */
+legend:not(.landmark) {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+}
+
+/* The search box in the header sits bare, with no frame. */
+#header fieldset, #header .search fieldset {
+  border: 0 !important;
+}
+
+
+/* 4. BLURBS AND TAGS ----------------------------------------------- */
+
+li.blurb {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+  color: #d0c5b3;
+}
+/* The claret edge appears only under your finger or cursor. */
+li.blurb:hover { box-shadow: inset 3px 0 0 #a8283b !important; }
+
+/* Titles in listings. The old thin Didone and the dark red link color
+   were hard to read, so: the body serif, bold, in cream. Authors and
+   gift names are brass and regular weight. Read titles dim a little.
+   To change a color, edit the hex values below. */
+li.blurb h4.heading {
+  color: #a89d8a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.2em;
+  font-weight: normal;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+/* Every link in the heading (author, gift): brass. */
+li.blurb h4.heading a:link {
+  border-bottom-color: #6b5530;
+  color: #c6a769;
+  font-weight: normal;
+}
+li.blurb h4.heading a:visited {
+  border-bottom-color: #6b5530;
+  color: #9d8d6a;
+  font-weight: normal;
+}
+/* The first link is the work's title: cream and bold. */
+li.blurb h4.heading a:first-child:link {
+  color: #f3e5c3;
+  font-weight: bold;
+}
+li.blurb h4.heading a:first-child:visited {
+  color: #b8aa8f;
+  font-weight: bold;
+}
+li.blurb h4.heading a:link:hover, li.blurb h4.heading a:visited:hover {
+  border-bottom-color: #c6a769;
+  color: #fff3d6;
+}
+
+/* History page: the "Last visited" line under each work. AO3 gives it a
+   light grey box, which glared on dark. This is a faint brass tint with
+   a thin brass edge instead. */
+li.blurb.reading h4.viewed {
+  background: rgba(198, 167, 105, .07);
+  border-left: 2px solid #6b5530;
+  color: #a89d8a;
+  font-size: 1em;
+  font-style: italic;
+  line-height: 1.4;
+  padding: .45em .8em;
+}
+li.blurb h5.fandoms { font-style: italic; font-weight: normal; }
+li.blurb .datetime { color: #8e8276; font-style: italic; }
+
+dl.stats dt { color: #8e8276; }
+dl.stats dd { color: #d0c5b3; }
+
+/* Tags are colored by role: warnings, ships, people, everything else. */
+.fandoms a, dd.fandom a { color: #8aa392; }
+.tags .warnings a, dd.warning a { color: #e08a3c; }
+.tags .relationships a, dd.relationship a { color: #c6a769; }
+
+/* Highlights: AO3 puts a pale box behind ship tags. Here they become
+   quiet claret tints: a faint fill and a hairline edge, so a long list
+   of ships stays calm. To make them louder or quieter, change the .22
+   (fill) and .35 (edge) values; for another color, swap the three
+   numbers in front of them (try 138, 74, 158 for plum). */
+li.relationships a.tag, .tags .relationships a, dd.relationship a,
+.favorite a.tag {
+  background: rgba(168, 40, 59, .22) !important;
+  border: 1px solid rgba(176, 66, 88, .35) !important;
+  border-radius: 4px;
+  color: #e6d3c2 !important;
+  padding: .05em .5em !important;
+  text-decoration: none !important;
+}
+li.relationships a.tag:hover, .tags .relationships a:hover,
+dd.relationship a:hover, .favorite a.tag:hover {
+  background: rgba(168, 40, 59, .45) !important;
+  border-color: rgba(214, 92, 112, .6) !important;
+  color: #fff3d6 !important;
+}
+.favorite a.tag {
+  display: inline-block;
+  margin: .15em 0;
+  padding: .25em .65em !important;
+}
+.tags .characters a, dd.character a { color: #d3c8b6; }
+.tags .freeforms a, dd.freeform a { color: #9d9181; }
+.tags a:hover, .tags a:focus, .fandoms a:hover, .fandoms a:focus,
+dd.tags a:hover, dd.tags a:focus { color: #fff3d6; }
+
+
+/* 5. THE WORK PAGE ------------------------------------------------- */
+
+/* The tag box, framed like a menu card. */
+dl.meta {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+}
+dl.meta dt, dl.meta dd, dl.meta dl {
+  background: transparent !important;
+  border-color: #35222a !important;
+}
+dl.meta dt { color: #c6a769; font-style: italic; }
+dl.meta dd { color: #d0c5b3; }
+
+/* The title page. The antlers are the two halves of one rack, flanking
+   the title. To resize them, change the 3.2em height and 2em width
+   together (and the -1.6em, which is half the height). To move them
+   toward or away from the edges, change the .1em. */
+#workskin .preface h2.title {
+  color: #f0e5d0;
+  font-size: 2em;
+  line-height: 1.15;
+  padding-left: 2.4em;
+  padding-right: 2.4em;
+  position: relative;
+  text-align: center;
+}
+#workskin .preface h2.title:before,
+#workskin .preface h2.title:after {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  height: 3.2em;
+  margin-top: -1.6em;
+  position: absolute;
+  top: 50%;
+  width: 2em;
+}
+#workskin .preface h2.title:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/title-left.png");
+  left: .1em;
+}
+#workskin .preface h2.title:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/title-right.png");
+  right: .1em;
+}
+#workskin .preface .byline {
+  font-style: italic;
+  font-weight: normal;
+  text-align: center;
+}
+#workskin .preface .byline:after {
+  content: "Ψ";
+  display: block;
+  margin-top: .2em;
+  color: #c6a769;
+  font-size: 1.2em;
+  font-style: normal;
+}
+
+.summary.module, .notes.module {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+}
+.summary.module > h3.heading, .notes.module > h3.heading {
+  color: #c6a769;
+  font-style: italic;
+  font-weight: normal;
+}
+
+/* Book-like measure (about 75 characters a line) for the story.
+   Delete this rule if you prefer the text full width. */
+#workskin .preface, #chapters {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 38em;
+}
+
+/* Story text size. The story's serif read smaller than the notes above
+   and below it (the notes use a wider sans), so it is scaled up to
+   match. Only the story's own box is touched: notes and summaries are
+   blockquotes, so they stay as they were. To make it larger or
+   smaller, edit the 1.2em. */
+#chapters div.userstuff { font-size: 1.2em; }
+
+.userstuff blockquote {
+  border-left: 2px solid #a8283b;
+  padding-left: 1em;
+}
+.userstuff pre, .userstuff code {
+  background: #0c0508;
+  border: 1px solid #35222a;
+  color: #dccfae;
+}
+
+
+/* 6. COMMENTS AND NOTICES ------------------------------------------ */
+
+li.comment {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+}
+.thread .thread li.comment { background: #21111a !important; }
+
+/* Comment header strip (name and date) and the avatar plate. AO3 paints
+   the strip light grey and the default icon on a white square, which
+   glared on dark. Now: a dark brass strip, a dark brass plate, and a
+   brass glyph. Custom avatars keep their own picture; only AO3's
+   default icon is recolored, by a filter that turns its white square
+   into the same brass as the plate (AO3 does not allow blend modes).
+   If a plate is still white, the default icon's web address is
+   different from the two [src*=...] guesses in the last rule here. */
+li.comment .heading.byline,
+li.comment h4.byline {
+  background: linear-gradient(#7a6339, #5f4b29) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #e6d6ac !important;
+}
+li.comment .heading.byline a:link,
+li.comment .heading.byline a:visited {
+  border-bottom-color: #c6a769 !important;
+  color: #fff3d6 !important;
+}
+li.comment .heading.byline a:hover,
+li.comment .heading.byline a:focus {
+  color: #fff !important;
+}
+li.comment .heading.byline .datetime,
+li.comment .heading.byline .datetime * {
+  color: #e6d6ac !important;
+  opacity: 1 !important;
+}
+
+li.comment .icon {
+  background: #725b32 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+li.comment .icon a:link, li.comment .icon a:visited {
+  background: transparent !important;
+  border: 0 !important;
+}
+li.comment img.icon, li.comment .icon img {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+li.comment img[src*="iconsets/default"],
+li.comment img[src*="icon_user"] {
+  filter: invert(1) contrast(.4) sepia(1) saturate(2);
+}
+
+.notice, .flash.notice, .flash .notice, #flash .notice {
+  background: #101a15;
+  border: 1px solid #3d5a49;
+  color: #b9d0c0;
+}
+.error, .flash.error, .flash .error, #flash .error, .comment_error {
+  background: #2a0d14;
+  border: 1px solid #7a2433;
+  color: #f0c6cc;
+}
+.caution, .flash.caution, .flash .caution, #flash .caution {
+  background: #261c0d;
+  border: 1px solid #6b5530;
+  color: #e6d2a3;
+}
+
+
+/* 7. PANELS AND TABLES --------------------------------------------- */
+
+#dashboard, .listbox, .filters {
+  background: #1f1117 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+}
+.listbox .heading {
+  background: transparent !important;
+  border-color: #35222a !important;
+  color: #c6a769 !important;
+  opacity: 1 !important;
+}
+/* Category names on the Fandoms page (Anime & Manga, Books & Literature)
+   are links inside these headings. They read dim and grey, so they get
+   a bright brass, the same whether or not you have visited them. */
+.listbox .heading a:link, .listbox .heading a:visited {
+  border-bottom-color: #8e7b52 !important;
+  color: #e6cf99 !important;
+  opacity: 1 !important;
+}
+.listbox .heading a:hover, .listbox .heading a:focus {
+  color: #fff3d6 !important;
+}
+/* The list inside a listbox: AO3 gives it a white box. This is the big
+   white area on the Fandoms pages (Anime & Manga, Video Games, the A-Z
+   letters) and in the skin form (Media, Parent Skins). Now it sits
+   straight on the dark card. The option boxes in the Media list lose
+   their light gradient the same way. Blurbs and comments are skipped so
+   they keep their own look. */
+.listbox .index, .listbox ul.index, .listbox ol.index, .listbox dl.index {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.listbox .index li:not(.blurb):not(.comment), .listbox .index label {
+  background: transparent !important;
+  border-color: #35222a !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+}
+
+/* The Download menu (and any other small pop-out list under an action
+   button): AO3 gives it a white box. Dark plate, brass edge. */
+ul.expandable.secondary, .actions ul.secondary, li.download ul {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .6) !important;
+}
+ul.expandable.secondary li, .actions ul.secondary li, li.download ul li {
+  background: transparent !important;
+}
+
+table th { background: #2a161c; color: #c6a769; }
+table th, table td { border-color: #35222a; }
+
+
+/* 7b. SMALL REFERENCES TO THE SHOW ---------------------------------
+   Quiet nods to Hannibal. CSS can only add text beside what AO3
+   already prints, so these are small labels, not replacements.
+   Episode titles are the courses of the season.
+
+   Clock: Will's clock drawing, faint, in two places. The link is in
+   two spots below. To make it fainter or stronger, change opacity. */
+
+/* History page: the clock sits at the right edge of "Last visited". */
+li.blurb.reading h4.viewed {
+  box-sizing: border-box;
+  min-height: 3.2em;
+  padding-right: 3.6em;
+  position: relative;
+}
+li.blurb.reading h4.viewed:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/clock.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  height: 2.6em;
+  margin-top: -1.3em;
+  opacity: .3;
+  position: absolute;
+  right: .8em;
+  top: 50%;
+  width: 2.08em;
+}
+
+/* Footer: the clock in the bottom-left corner, away from the stag. */
+#footer:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/clock.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  bottom: .8em;
+  content: "";
+  height: 4em;
+  left: 1.2em;
+  opacity: .28;
+  position: absolute;
+  width: 3.2em;
+}
+
+/* Shared look of every small label: faint brass italic. */
+#workskin .notes.module:before,
+#comments_placeholder:before,
+#footer ul.navigation > li.module > h4.heading:after,
+#main.error-404 h3.heading:after,
+#main[class*="search"] ul.navigation.actions + p:after {
+  color: #8e7b52;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: .06em;
+  text-transform: none;
+}
+
+/* Notes at the top of a work and chapter: the opening course. End
+   notes: the dessert course. Each label sits centered in the gap above
+   its notes box (the box gets a wider gap to hold it). To change the
+   gap, edit the 3.4em; to move the label up or down inside it, edit
+   the 1.35em. To drop the dashes, delete the \2014 pieces. */
+#workskin .notes.module {
+  margin-top: 3.4em !important;
+  position: relative;
+}
+#workskin .notes.module:before {
+  bottom: 100%;
+  content: "\2014  Antipasto  \2014";
+  display: block;
+  font-size: .85em;
+  left: 0;
+  line-height: 1.2;
+  margin-bottom: 1.35em;
+  position: absolute;
+  right: 0;
+  text-align: center;
+}
+#workskin .end.notes.module:before { content: "\2014  Dolce  \2014"; }
+
+/* Comments: Freddie Lounds' site. Shows above the comment thread
+   once the comments are opened. */
+#comments_placeholder:before {
+  content: "\2014  Tattlecrime  \2014";
+  display: block;
+  font-size: .85em;
+  margin: .6em 0 1em;
+  text-align: center;
+}
+
+/* Footer headings: the footer is the menu. Counted from the right, so
+   it works whether or not the Customize column is there. */
+#footer ul.navigation > li.module > h4.heading:after {
+  display: block;
+  font-size: .72em;
+  margin-top: .25em;
+}
+#footer ul.navigation > li.module:nth-last-child(4) > h4.heading:after { content: "\00c0  la carte"; }
+#footer ul.navigation > li.module:nth-last-child(3) > h4.heading:after { content: "Le menu"; }
+#footer ul.navigation > li.module:nth-last-child(2) > h4.heading:after { content: "R\00e9servations"; }
+#footer ul.navigation > li.module:nth-last-child(1) > h4.heading:after { content: "La cuisine"; }
+
+/* 404 page, and a search with no results. */
+#main.error-404 h3.heading:after,
+#main[class*="search"] ul.navigation.actions + p:after {
+  content: "Nothing on the menu tonight.";
+  display: block;
+  font-size: .85em;
+  margin-top: .6em;
+}
+
+
+/* 7b. PICTURES ----------------------------------------------------- */
+
+/* Home page, "Find your favorites": Will and Winston in the bottom-right
+   corner, behind the tags. To resize, change the 12em by 11em box. The
+   7em of room under the list keeps most of the picture clear of the
+   tags. */
+.favorite {
+  padding-bottom: 7em;
+  position: relative;
+}
+.favorite:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/favorites.png");
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+  bottom: 0;
+  content: "";
+  height: 11em;
+  position: absolute;
+  right: .5em;
+  width: 12em;
+}
+.favorite a.tag { position: relative; z-index: 1; }
+
+/* Comment box: one frame and one centered column. The picture, the
+   text box and the button share the same width, so the whole box is
+   symmetrical. Hannibal and the tablet sit between "Comment as" and the
+   note about plain text. To resize the picture, change the 15em height;
+   to move the crop, change the 40%. */
+#add_comment_placeholder form {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  outline: 0 !important;
+  padding: 1em !important;
+  text-align: center !important;
+}
+#add_comment_placeholder fieldset {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+#add_comment_placeholder p, #add_comment_placeholder div,
+#add_comment_placeholder dl, #add_comment_placeholder dd {
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  outline: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  text-align: center !important;
+  width: auto !important;
+}
+#add_comment_placeholder h4 {
+  margin: 0 0 .8em !important;
+  text-align: center !important;
+}
+#add_comment_placeholder :has(> a.help) { display: block !important; }
+#add_comment_placeholder :has(> a.help):before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/comment-box.png");
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: 1px solid #6b5530;
+  box-sizing: border-box;
+  content: "";
+  display: block;
+  height: 15em;
+  margin: 0 0 .8em;
+  width: 100%;
+}
+#add_comment_placeholder textarea {
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  margin: 0 auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+#add_comment_placeholder textarea:focus { border-color: #c6a769 !important; }
+
+
+/* 8. POPUPS AND AUTOCOMPLETE --------------------------------------- */
+
+#modal, #modal .content, #modal .footer,
+.ui-dialog, .ui-widget-content, .ui-tooltip, .ui-menu, ul.ui-autocomplete {
+  background: #1a0e12 !important;
+  border-color: #6b5530 !important;
+  color: #d0c5b3 !important;
+}
+.ui-state-hover, .ui-state-focus, .ui-state-active {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+/* Bookmark box: the right side of Primavera (Zephyrus seizing Chloris)
+   under a wine-colored veil. To show more of the painting, lower the
+   .74 in BOTH places; for less, raise it. */
+#modal .content {
+  background-color: #1a0e12 !important;
+  background-image: linear-gradient(rgba(26, 14, 18, .74), rgba(26, 14, 18, .74)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-images/main/fan-stuff/popup-bg.jpeg") !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+
+
+/* 9. HEADER ON DESKTOP ---------------------------------------------
+   Wide screens get a slim banner instead of the tall picture: a wine
+   glow behind the name in cream capitals, framed by two brass lines
+   with a Ψ on each side, and the menu band directly underneath. It is
+   drawn in CSS only, so it adds nothing to download.
+
+   Phones get the picture header from the separate skin "Ravenstag
+   Mobile" (the file ravenstag-mobile-header.css). That skin only
+   switches on below 42em and overrides everything in this section.
+
+   Name size: the 1.9em in the name rule. Spacing: letter-spacing.
+   Glow: the first color in the radial-gradient.
+   ------------------------------------------------------------------ */
+
+/* Full width on desktop. */
+#header { max-width: none; }
+
+#header h1.heading {
+  background-color: #12080b !important;
+  background-image: radial-gradient(ellipse at 50% 0%, #3f1621 0%, #1d0c12 55%, #12080b 100%) !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  box-sizing: border-box !important;
+  clear: both !important;
+  display: block !important;
+  float: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: 3.6em 1em 1.8em !important;
+  position: relative !important;
+  text-align: center !important;
+  width: auto !important;
+}
+
+#header h1.heading a:link, #header h1.heading a:visited {
+  background: none !important;
+  border-bottom: 1px solid #6b5530 !important;
+  border-top: 1px solid #6b5530 !important;
+  color: #e6dac6 !important;
+  display: inline-block !important;
+  font-family: "Trajan Pro", "Trajan Pro 3", Cinzel, Palatino, "Palatino Linotype", "Book Antiqua", "Hoefler Text", Georgia, serif !important;
+  font-size: 1.9em !important;
+  font-weight: normal !important;
+  left: auto !important;
+  letter-spacing: .32em !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  padding: .5em 1em .5em 1.32em !important;
+  position: static !important;
+  text-align: center !important;
+  text-shadow: 0 0 16px rgba(198, 167, 105, .3), 0 1px 3px rgba(0, 0, 0, .8);
+  text-transform: uppercase !important;
+  top: auto !important;
+  white-space: nowrap !important;
+  width: auto !important;
+}
+#header h1.heading a:hover, #header h1.heading a:focus {
+  border-color: #c6a769 !important;
+  color: #fff3d6 !important;
+}
+/* A psi on each side of the name. */
+#header h1.heading a:before, #header h1.heading a:after {
+  color: #8e7b52;
+  content: "\03a8";
+}
+#header h1.heading a:before { margin-right: .9em; }
+#header h1.heading a:after { margin-left: .58em; }
+
+/* The search box sits on the same row as Fandoms / Browse / Search /
+   About, instead of under them. */
+#header ul.primary li.search {
+  clear: none !important;
+  display: inline-block !important;
+  padding: 0 0 0 1.4em !important;
+  vertical-align: middle;
+}
+
+/* The big red logo is gone; the name stands alone. */
+#header .heading img { display: none !important; }
