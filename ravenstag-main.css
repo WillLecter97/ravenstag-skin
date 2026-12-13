@@ -841,12 +841,23 @@ li.blurb.reading h4.viewed:after {
 
 /* 7b. PICTURES ----------------------------------------------------- */
 
-/* Home page, "Find your favorites": Will and Winston in the bottom-right
-   corner, behind the tags. To resize, change the 12em by 11em box. The
-   7em of room under the list keeps most of the picture clear of the
-   tags. */
+/* Home page, "Find your favorites": a small card, with Will and Winston
+   standing in its bottom-right corner so the flat bottom of the picture
+   sits right on the card's edge, like a portrait set into a frame. The
+   tags keep to the left; a faint wine glow sits behind the picture.
+   The card grows taller as your favorites list grows: the tags wrap
+   inside the left side (the 9em of room kept free on the right), and
+   the picture stays pinned to the card's bottom-right corner at the
+   same size. To resize the picture, change the 12em by 11em box, and
+   keep the 9em of room and the 11em minimum height in step with it.
+   For a stronger glow, raise the .38. */
 .favorite {
-  padding-bottom: 7em;
+  background-color: #1f1117;
+  background-image: linear-gradient(90deg, rgba(31, 17, 23, 0) 45%, rgba(111, 26, 40, .38));
+  border: 1px solid #35222a;
+  box-sizing: border-box;
+  min-height: 11em;
+  padding: .8em 9em .8em .8em;
   position: relative;
 }
 .favorite:after {
@@ -858,7 +869,7 @@ li.blurb.reading h4.viewed:after {
   content: "";
   height: 11em;
   position: absolute;
-  right: .5em;
+  right: 0;
   width: 12em;
 }
 .favorite a.tag { position: relative; z-index: 1; }
@@ -1326,6 +1337,126 @@ form:has(#bookmark_notes) input[type="checkbox"],
 form:has(#bookmark_notes) input[type="radio"] {
   background-color: transparent !important;
   border: 0 !important;
+}
+
+/* EDIT MY PROFILE -----------------------------------------------------
+   The Edit My Profile form was a big light-grey box. Now it is one dark
+   brass-framed panel with Hannibal cooking behind it, under a veil, with
+   see-through layers and dark fields, like the bookmark form. The
+   whole picture is shown (nothing is cropped); the panel is capped at
+   46em wide and centered in the space beside the left-hand menu, so
+   the picture stays a good size. (Width: the 46em in the first rule.) 
+   More picture: lower the .66 veil (and the .4 on the fields). Less
+   picture: raise them. */
+form:has(textarea[name*="about_me"]),
+form:has(textarea[id*="about_me"]) {
+  background-color: #1a0e12 !important;
+  background-image: linear-gradient(rgba(26, 14, 18, .66), rgba(26, 14, 18, .66)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/hannibal-cooking.jpg") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100%, contain !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  color: #d0c5b3 !important;
+  display: block !important;
+  float: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
+  outline: 0 !important;
+  overflow: hidden !important;
+  padding: 1em !important;
+}
+
+/* Every layer inside lets the picture show through. */
+form:has(textarea[name*="about_me"]) *,
+form:has(textarea[id*="about_me"]) * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  text-shadow: none !important;
+}
+
+/* One frame only: no box inside the box. */
+form:has(textarea[name*="about_me"]) fieldset,
+form:has(textarea[id*="about_me"]) fieldset {
+  border: 0 !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+
+/* No leftover frames: AO3 draws a white frame on one of the layers just
+   inside the form. The two layers under the form lose any frame; the
+   labels and the fields keep theirs. */
+form:has(textarea[name*="about_me"]) > *:not(input):not(textarea):not(select):not(button):not(legend),
+form:has(textarea[id*="about_me"]) > *:not(input):not(textarea):not(select):not(button):not(legend),
+form:has(textarea[name*="about_me"]) > * > *:not(input):not(textarea):not(select):not(button):not(legend):not(dt):not(dd),
+form:has(textarea[id*="about_me"]) > * > *:not(input):not(textarea):not(select):not(button):not(legend):not(dt):not(dd) {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+/* The labels (Title, About Me). */
+form:has(textarea[name*="about_me"]) legend,
+form:has(textarea[name*="about_me"]) dt,
+form:has(textarea[name*="about_me"]) h3,
+form:has(textarea[name*="about_me"]) h4,
+form:has(textarea[id*="about_me"]) legend,
+form:has(textarea[id*="about_me"]) dt,
+form:has(textarea[id*="about_me"]) h3,
+form:has(textarea[id*="about_me"]) h4 {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+  padding-bottom: .2em !important;
+}
+form:has(textarea[name*="about_me"]) a:link,
+form:has(textarea[name*="about_me"]) a:visited,
+form:has(textarea[id*="about_me"]) a:link,
+form:has(textarea[id*="about_me"]) a:visited { color: #c6a769 !important; }
+form:has(textarea[name*="about_me"]) a:hover,
+form:has(textarea[name*="about_me"]) a:focus,
+form:has(textarea[id*="about_me"]) a:hover,
+form:has(textarea[id*="about_me"]) a:focus { color: #f3e5c3 !important; }
+
+/* Fields: dark but see-through, with the same brass hairline as the
+   comment box. */
+form:has(textarea[name*="about_me"]) input,
+form:has(textarea[name*="about_me"]) textarea,
+form:has(textarea[name*="about_me"]) select,
+form:has(textarea[id*="about_me"]) input,
+form:has(textarea[id*="about_me"]) textarea,
+form:has(textarea[id*="about_me"]) select {
+  background-color: rgba(12, 5, 8, .4) !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+}
+form:has(textarea[name*="about_me"]) textarea,
+form:has(textarea[name*="about_me"]) input[type="text"],
+form:has(textarea[id*="about_me"]) textarea,
+form:has(textarea[id*="about_me"]) input[type="text"] { width: 100% !important; }
+form:has(textarea[name*="about_me"]) input:focus,
+form:has(textarea[name*="about_me"]) textarea:focus,
+form:has(textarea[name*="about_me"]) select:focus,
+form:has(textarea[id*="about_me"]) input:focus,
+form:has(textarea[id*="about_me"]) textarea:focus,
+form:has(textarea[id*="about_me"]) select:focus { border-color: #c6a769 !important; }
+
+/* The Update button keeps its claret look. */
+form:has(textarea[name*="about_me"]) input[type="submit"],
+form:has(textarea[name*="about_me"]) button,
+form:has(textarea[id*="about_me"]) input[type="submit"],
+form:has(textarea[id*="about_me"]) button {
+  background-color: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  color: #f3e5c3 !important;
+  width: auto !important;
 }
 
 /* Buttons and the close button match the rest of the skin. */
