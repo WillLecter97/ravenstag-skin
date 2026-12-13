@@ -948,7 +948,6 @@ li.blurb.reading h4.viewed:after {
 
 /* 8. POPUPS AND AUTOCOMPLETE --------------------------------------- */
 
-#modal, #modal .content, #modal .footer,
 .ui-dialog, .ui-widget-content, .ui-tooltip, .ui-menu, ul.ui-autocomplete {
   background: #1a0e12 !important;
   border-color: #6b5530 !important;
@@ -960,15 +959,472 @@ li.blurb.reading h4.viewed:after {
   color: #fff3d6 !important;
 }
 
-/* Bookmark box: the right side of Primavera (Zephyrus seizing Chloris)
-   under a wine-colored veil. To show more of the painting, lower the
-   .74 in BOTH places; for less, raise it. */
-#modal .content {
+/* BOOKMARK BOX ------------------------------------------------------
+   The right side of Primavera (Zephyrus seizing Chloris) sits behind
+   the whole box, under a wine-colored veil. Every layer inside the box
+   is see-through so the painting shows; the fields and buttons get
+   their own solid fills so the text stays easy to read.
+   More painting: lower the .74 below. Less: raise it.
+   Which part of the painting a wide box shows: the 12% (0 = top,
+   100 = bottom). The box is capped at 46em wide and centered. */
+#modal,
+dialog,
+[role="dialog"] {
   background-color: #1a0e12 !important;
   background-image: linear-gradient(rgba(26, 14, 18, .74), rgba(26, 14, 18, .74)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/popup-bg.jpeg") !important;
-  background-position: center top !important;
+  background-position: center, center 12% !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #d0c5b3 !important;
+  left: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
+  outline: 0 !important;
+  padding: .8em 1.2em !important;
+  right: 0 !important;
+}
+
+/* Everything inside lets the painting show through. */
+#modal *,
+dialog *,
+[role="dialog"] * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  text-shadow: none !important;
+}
+
+/* One frame only: no boxes inside the box, no focus rings on them. */
+#modal div,
+#modal form,
+#modal fieldset,
+#modal section,
+#modal dl,
+#modal dd,
+#modal .content,
+#modal .footer,
+dialog div,
+dialog form,
+dialog fieldset,
+dialog section,
+dialog dl,
+dialog dd,
+dialog .content,
+dialog .footer,
+[role="dialog"] div,
+[role="dialog"] form,
+[role="dialog"] fieldset,
+[role="dialog"] section,
+[role="dialog"] dl,
+[role="dialog"] dd,
+[role="dialog"] .content,
+[role="dialog"] .footer {
+  border: 0 !important;
+  outline: 0 !important;
+}
+#modal .content,
+#modal .footer,
+dialog .content,
+dialog .footer,
+[role="dialog"] .content,
+[role="dialog"] .footer {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#modal .footer,
+#modal footer,
+dialog .footer,
+dialog footer,
+[role="dialog"] .footer,
+[role="dialog"] footer {
+  border-top: 1px solid #6b5530 !important;
+  margin-top: .8em !important;
+  padding-top: .8em !important;
+}
+
+/* Section names (Notes, Your tags, Add to collections) and the title. */
+#modal h2,
+#modal h3,
+#modal h4,
+#modal h5,
+#modal legend,
+#modal dt,
+dialog h2,
+dialog h3,
+dialog h4,
+dialog h5,
+dialog legend,
+dialog dt,
+[role="dialog"] h2,
+[role="dialog"] h3,
+[role="dialog"] h4,
+[role="dialog"] h5,
+[role="dialog"] legend,
+[role="dialog"] dt {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+  padding-bottom: .2em !important;
+}
+#modal a:link,
+#modal a:visited,
+dialog a:link,
+dialog a:visited,
+[role="dialog"] a:link,
+[role="dialog"] a:visited { color: #c6a769 !important; }
+#modal a:hover,
+#modal a:focus,
+dialog a:hover,
+dialog a:focus,
+[role="dialog"] a:hover,
+[role="dialog"] a:focus { color: #f3e5c3 !important; }
+
+/* Fields: dark, with the same brass hairline as the comment box. */
+#modal input,
+#modal textarea,
+#modal select,
+dialog input,
+dialog textarea,
+dialog select,
+[role="dialog"] input,
+[role="dialog"] textarea,
+[role="dialog"] select {
+  background-color: #0c0508 !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+}
+#modal textarea,
+dialog textarea,
+[role="dialog"] textarea { width: 100% !important; }
+#modal input:focus,
+#modal textarea:focus,
+#modal select:focus,
+dialog input:focus,
+dialog textarea:focus,
+dialog select:focus,
+[role="dialog"] input:focus,
+[role="dialog"] textarea:focus,
+[role="dialog"] select:focus { border-color: #c6a769 !important; }
+#modal input[type="checkbox"],
+#modal input[type="radio"],
+dialog input[type="checkbox"],
+dialog input[type="radio"],
+[role="dialog"] input[type="checkbox"],
+[role="dialog"] input[type="radio"] {
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+/* Buttons and the close button match the rest of the skin. */
+#modal input[type="submit"],
+#modal input[type="button"],
+#modal button,
+#modal a.action:link,
+#modal a.action:visited,
+#modal .actions a:link,
+#modal .actions a:visited,
+#modal [class*="clos"],
+dialog input[type="submit"],
+dialog input[type="button"],
+dialog button,
+dialog a.action:link,
+dialog a.action:visited,
+dialog .actions a:link,
+dialog .actions a:visited,
+dialog [class*="clos"],
+[role="dialog"] input[type="submit"],
+[role="dialog"] input[type="button"],
+[role="dialog"] button,
+[role="dialog"] a.action:link,
+[role="dialog"] a.action:visited,
+[role="dialog"] .actions a:link,
+[role="dialog"] .actions a:visited,
+[role="dialog"] [class*="clos"] {
+  background-color: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  color: #dccfae !important;
+}
+#modal input[type="submit"]:hover,
+#modal input[type="button"]:hover,
+#modal button:hover,
+#modal a.action:hover,
+#modal .actions a:hover,
+#modal [class*="clos"]:hover,
+dialog input[type="submit"]:hover,
+dialog input[type="button"]:hover,
+dialog button:hover,
+dialog a.action:hover,
+dialog .actions a:hover,
+dialog [class*="clos"]:hover,
+[role="dialog"] input[type="submit"]:hover,
+[role="dialog"] input[type="button"]:hover,
+[role="dialog"] button:hover,
+[role="dialog"] a.action:hover,
+[role="dialog"] .actions a:hover,
+[role="dialog"] [class*="clos"]:hover {
+  background-color: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+
+/* BOOKMARK FORM ------------------------------------------------------
+   The form that opens under a work when you press Bookmark (it is not a
+   pop-up, so it needs its own rules). It gets the same treatment as the
+   Share box: Primavera behind it under a wine veil, one brass frame,
+   see-through layers, dark fields. More painting: lower the .74. Less:
+   raise it. Which part of the painting shows: the 12% (0 = top,
+   100 = bottom). The box is capped at 46em wide and centered. */
+form.new_bookmark,
+form.edit_bookmark,
+form:has(textarea[name="bookmark[notes]"]),
+form:has(#bookmark_notes) {
+  background-color: #1a0e12 !important;
+  background-image: linear-gradient(rgba(26, 14, 18, .74), rgba(26, 14, 18, .74)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/popup-bg.jpeg") !important;
+  background-position: center, center 12% !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  color: #d0c5b3 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
+  outline: 0 !important;
+  padding: 1em !important;
+}
+
+/* Every layer inside lets the painting show through. */
+form.new_bookmark *,
+form.edit_bookmark *,
+form:has(textarea[name="bookmark[notes]"]) *,
+form:has(#bookmark_notes) * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  text-shadow: none !important;
+}
+
+/* One frame only: no box inside the box. */
+form.new_bookmark fieldset,
+form.edit_bookmark fieldset,
+form:has(textarea[name="bookmark[notes]"]) fieldset,
+form:has(#bookmark_notes) fieldset {
+  border: 0 !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+
+/* The title and the section names (Notes, Your tags, Add to collections). */
+form.new_bookmark h2,
+form.new_bookmark h3,
+form.new_bookmark h4,
+form.new_bookmark h5,
+form.new_bookmark legend,
+form.new_bookmark dt,
+form.edit_bookmark h2,
+form.edit_bookmark h3,
+form.edit_bookmark h4,
+form.edit_bookmark h5,
+form.edit_bookmark legend,
+form.edit_bookmark dt,
+form:has(textarea[name="bookmark[notes]"]) h2,
+form:has(textarea[name="bookmark[notes]"]) h3,
+form:has(textarea[name="bookmark[notes]"]) h4,
+form:has(textarea[name="bookmark[notes]"]) h5,
+form:has(textarea[name="bookmark[notes]"]) legend,
+form:has(textarea[name="bookmark[notes]"]) dt,
+form:has(#bookmark_notes) h2,
+form:has(#bookmark_notes) h3,
+form:has(#bookmark_notes) h4,
+form:has(#bookmark_notes) h5,
+form:has(#bookmark_notes) legend,
+form:has(#bookmark_notes) dt {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+  padding-bottom: .2em !important;
+}
+form.new_bookmark a:link,
+form.new_bookmark a:visited,
+form.edit_bookmark a:link,
+form.edit_bookmark a:visited,
+form:has(textarea[name="bookmark[notes]"]) a:link,
+form:has(textarea[name="bookmark[notes]"]) a:visited,
+form:has(#bookmark_notes) a:link,
+form:has(#bookmark_notes) a:visited { color: #c6a769 !important; }
+form.new_bookmark a:hover,
+form.new_bookmark a:focus,
+form.edit_bookmark a:hover,
+form.edit_bookmark a:focus,
+form:has(textarea[name="bookmark[notes]"]) a:hover,
+form:has(textarea[name="bookmark[notes]"]) a:focus,
+form:has(#bookmark_notes) a:hover,
+form:has(#bookmark_notes) a:focus { color: #f3e5c3 !important; }
+
+/* Fields: dark, with the same brass hairline as the comment box. */
+form.new_bookmark input,
+form.new_bookmark textarea,
+form.new_bookmark select,
+form.edit_bookmark input,
+form.edit_bookmark textarea,
+form.edit_bookmark select,
+form:has(textarea[name="bookmark[notes]"]) input,
+form:has(textarea[name="bookmark[notes]"]) textarea,
+form:has(textarea[name="bookmark[notes]"]) select,
+form:has(#bookmark_notes) input,
+form:has(#bookmark_notes) textarea,
+form:has(#bookmark_notes) select {
+  background-color: #0c0508 !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+}
+form.new_bookmark textarea,
+form.new_bookmark input[type="text"],
+form.new_bookmark input[type="search"],
+form.edit_bookmark textarea,
+form.edit_bookmark input[type="text"],
+form.edit_bookmark input[type="search"],
+form:has(textarea[name="bookmark[notes]"]) textarea,
+form:has(textarea[name="bookmark[notes]"]) input[type="text"],
+form:has(textarea[name="bookmark[notes]"]) input[type="search"],
+form:has(#bookmark_notes) textarea,
+form:has(#bookmark_notes) input[type="text"],
+form:has(#bookmark_notes) input[type="search"] { width: 100% !important; }
+form.new_bookmark input:focus,
+form.new_bookmark textarea:focus,
+form.new_bookmark select:focus,
+form.edit_bookmark input:focus,
+form.edit_bookmark textarea:focus,
+form.edit_bookmark select:focus,
+form:has(textarea[name="bookmark[notes]"]) input:focus,
+form:has(textarea[name="bookmark[notes]"]) textarea:focus,
+form:has(textarea[name="bookmark[notes]"]) select:focus,
+form:has(#bookmark_notes) input:focus,
+form:has(#bookmark_notes) textarea:focus,
+form:has(#bookmark_notes) select:focus { border-color: #c6a769 !important; }
+form.new_bookmark input[type="checkbox"],
+form.new_bookmark input[type="radio"],
+form.edit_bookmark input[type="checkbox"],
+form.edit_bookmark input[type="radio"],
+form:has(textarea[name="bookmark[notes]"]) input[type="checkbox"],
+form:has(textarea[name="bookmark[notes]"]) input[type="radio"],
+form:has(#bookmark_notes) input[type="checkbox"],
+form:has(#bookmark_notes) input[type="radio"] {
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+/* Buttons and the close button match the rest of the skin. */
+form.new_bookmark input[type="submit"],
+form.new_bookmark input[type="button"],
+form.new_bookmark button,
+form.new_bookmark a.action:link,
+form.new_bookmark a.action:visited,
+form.new_bookmark .actions a:link,
+form.new_bookmark .actions a:visited,
+form.new_bookmark [class*="clos"],
+form.edit_bookmark input[type="submit"],
+form.edit_bookmark input[type="button"],
+form.edit_bookmark button,
+form.edit_bookmark a.action:link,
+form.edit_bookmark a.action:visited,
+form.edit_bookmark .actions a:link,
+form.edit_bookmark .actions a:visited,
+form.edit_bookmark [class*="clos"],
+form:has(textarea[name="bookmark[notes]"]) input[type="submit"],
+form:has(textarea[name="bookmark[notes]"]) input[type="button"],
+form:has(textarea[name="bookmark[notes]"]) button,
+form:has(textarea[name="bookmark[notes]"]) a.action:link,
+form:has(textarea[name="bookmark[notes]"]) a.action:visited,
+form:has(textarea[name="bookmark[notes]"]) .actions a:link,
+form:has(textarea[name="bookmark[notes]"]) .actions a:visited,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"],
+form:has(#bookmark_notes) input[type="submit"],
+form:has(#bookmark_notes) input[type="button"],
+form:has(#bookmark_notes) button,
+form:has(#bookmark_notes) a.action:link,
+form:has(#bookmark_notes) a.action:visited,
+form:has(#bookmark_notes) .actions a:link,
+form:has(#bookmark_notes) .actions a:visited,
+form:has(#bookmark_notes) [class*="clos"] {
+  background-color: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  color: #dccfae !important;
+}
+form.new_bookmark input[type="submit"]:hover,
+form.new_bookmark input[type="button"]:hover,
+form.new_bookmark button:hover,
+form.new_bookmark a.action:hover,
+form.new_bookmark .actions a:hover,
+form.new_bookmark [class*="clos"]:hover,
+form.edit_bookmark input[type="submit"]:hover,
+form.edit_bookmark input[type="button"]:hover,
+form.edit_bookmark button:hover,
+form.edit_bookmark a.action:hover,
+form.edit_bookmark .actions a:hover,
+form.edit_bookmark [class*="clos"]:hover,
+form:has(textarea[name="bookmark[notes]"]) input[type="submit"]:hover,
+form:has(textarea[name="bookmark[notes]"]) input[type="button"]:hover,
+form:has(textarea[name="bookmark[notes]"]) button:hover,
+form:has(textarea[name="bookmark[notes]"]) a.action:hover,
+form:has(textarea[name="bookmark[notes]"]) .actions a:hover,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:hover,
+form:has(#bookmark_notes) input[type="submit"]:hover,
+form:has(#bookmark_notes) input[type="button"]:hover,
+form:has(#bookmark_notes) button:hover,
+form:has(#bookmark_notes) a.action:hover,
+form:has(#bookmark_notes) .actions a:hover,
+form:has(#bookmark_notes) [class*="clos"]:hover {
+  background-color: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+
+/* The close button was boxed twice (its wrapper and the button inside
+   it). The wrapper now stays plain, so only the button has a box. */
+form.new_bookmark [class*="clos"]:has(a),
+form.new_bookmark [class*="clos"]:has(a):hover,
+form.new_bookmark [class*="clos"]:has(button),
+form.new_bookmark [class*="clos"]:has(button):hover,
+form.new_bookmark [class*="clos"]:has(input),
+form.new_bookmark [class*="clos"]:has(input):hover,
+form.edit_bookmark [class*="clos"]:has(a),
+form.edit_bookmark [class*="clos"]:has(a):hover,
+form.edit_bookmark [class*="clos"]:has(button),
+form.edit_bookmark [class*="clos"]:has(button):hover,
+form.edit_bookmark [class*="clos"]:has(input),
+form.edit_bookmark [class*="clos"]:has(input):hover,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(a),
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(a):hover,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(button),
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(button):hover,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(input),
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(input):hover,
+form:has(#bookmark_notes) [class*="clos"]:has(a),
+form:has(#bookmark_notes) [class*="clos"]:has(a):hover,
+form:has(#bookmark_notes) [class*="clos"]:has(button),
+form:has(#bookmark_notes) [class*="clos"]:has(button):hover,
+form:has(#bookmark_notes) [class*="clos"]:has(input),
+form:has(#bookmark_notes) [class*="clos"]:has(input):hover {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 
 
