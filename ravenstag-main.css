@@ -31,11 +31,11 @@
    fonts, so these only show on devices that have them (Apple devices
    do); elsewhere you get Georgia or the default serif.
 
-   The psi is antlers, and also psychiatry. Both on theme. It sits
-   under the author's name on the title page.
+   The psi is antlers, and also psychiatry. Both on theme. It flanks
+   the site name in the desktop header.
 
    MAINTENANCE NOTES
-   - About 170 declarations use !important. That is deliberate: AO3's
+   - About 530 declarations use !important. That is deliberate: AO3's
      own header, search and footer rules (checked against AO3
      v1.20.0.1) are more specific than a plain override, so without
      !important they win and the styling is lost. Only remove one if
@@ -48,6 +48,11 @@
    - The footer stag needs clear: both, and a top padding about 1.3em
      taller than the picture. Change the picture height and the
      padding together.
+   - Section 8 folds similar selectors together with :is(), so each
+     rule is written once instead of once per variant. Each fold keeps
+     the specificity of the long form it replaced. If a pop-up, the
+     bookmark form or Edit My Profile ever loses its styling, check
+     there first.
    - To find out what a rule affects, comment out one section at a
      time and look at Preview.
    ================================================================== */
@@ -351,9 +356,15 @@ span.action, li.action, div.action, p.action {
   text-decoration: none;
 }
 
-.actions a.current, .actions li.current > a, .actions .current a, .pagination .current {
+/* The tab you are on. Some are links (a.current), but AO3 also marks
+   the current tab as a plain span.current (the Dashboard tabs, and the
+   filters on My Subscriptions) and paints those light grey with a white
+   edge and an inner shadow. Every kind gets the claret look here. */
+.actions a.current, .actions li.current > a, .actions .current a, .pagination .current,
+.actions span.current, .navigation span.current {
   background: #6f1a28 !important;
   border-color: #a8283b !important;
+  box-shadow: none !important;
   color: #fff3d6 !important;
 }
 
@@ -549,14 +560,6 @@ dl.meta dd { color: #d0c5b3; }
   font-weight: normal;
   text-align: center;
 }
-#workskin .preface .byline:after {
-  content: "Ψ";
-  display: block;
-  margin-top: .2em;
-  color: #c6a769;
-  font-size: 1.2em;
-  font-style: normal;
-}
 
 .summary.module, .notes.module {
   background: #1a0e12 !important;
@@ -576,12 +579,13 @@ dl.meta dd { color: #d0c5b3; }
   max-width: 38em;
 }
 
-/* Story text size. The story's serif read smaller than the notes above
-   and below it (the notes use a wider sans), so it is scaled up to
-   match. Only the story's own box is touched: notes and summaries are
-   blockquotes, so they stay as they were. To make it larger or
-   smaller, edit the 1.2em. */
-#chapters div.userstuff { font-size: 1.2em; }
+/* Story text size: AO3's normal size, no scaling. To make the story
+   larger, add these two lines (change the 1.2em to taste). The second
+   line stops a box nested inside the first, which some chapters have,
+   from being scaled twice:
+     #chapters div.userstuff { font-size: 1.2em; }
+     #chapters div.userstuff div.userstuff { font-size: 1em; }
+*/
 
 .userstuff blockquote {
   border-left: 2px solid #a8283b;
@@ -668,6 +672,39 @@ li.comment img[src*="icon_user"] {
   color: #e6d2a3;
 }
 
+/* Kudos message ("You have already left kudos here" and the thank-you).
+   AO3 paints it pale pink with its own rules, which beat the plain
+   colors above, so the skin's pale text landed on pale pink and could
+   not be read. These carry !important so the dark look wins. The base
+   is a neutral dark panel, so it stays readable whatever class AO3
+   gives it; the error and thank-you looks match .error and .notice.
+   Order matters: the error rule comes last so it wins if both apply. */
+#kudos_message {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  color: #e6dac6 !important;
+}
+#kudos_message *,
+.comment_error * {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#kudos_message.notice {
+  background: #101a15 !important;
+  border-color: #3d5a49 !important;
+  color: #b9d0c0 !important;
+}
+#kudos_message.comment_error,
+#kudos_message.kudos_error,
+#kudos_message.error,
+.comment_error {
+  background: #2a0d14 !important;
+  border: 1px solid #7a2433 !important;
+  box-shadow: none !important;
+  color: #f0c6cc !important;
+}
+
 
 /* 7. PANELS AND TABLES --------------------------------------------- */
 
@@ -725,6 +762,256 @@ ul.expandable.secondary li, .actions ul.secondary li, li.download ul li {
 table th { background: #2a161c; color: #c6a769; }
 table th, table td { border-color: #35222a; }
 
+
+/* My Subscriptions. Two things were off here. The row of filters was a
+   ragged pile of centered pills, and every subscription sat in a light
+   grey box (AO3's own paint for these rows) with a white gap beside it.
+   Now the filters share an even grid (two across on a phone, one row on
+   a wide screen), "Delete All" is set apart in muted red, and each
+   subscription is one dark card: the title above, the Unsubscribe
+   button below, edge to edge. The filter row is found as the button row
+   that sits just above the subscription list, so the Dashboard tabs at
+   the top of the page are left alone.
+   To change how many filters fit across, edit the 9em in the second
+   rule: a smaller number fits more. The space between the buttons is
+   the .25em margin on each one (AO3 does not allow the "gap"
+   property, so the spacing is done with margins; the matching
+   negative margin on the row keeps the edges lined up). */
+ul.navigation.actions:has(~ dl.subscription.index) {
+  display: flex !important;
+  flex-wrap: wrap;
+  float: none !important;
+  list-style: none;
+  margin: .65em -.25em 1.05em !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li {
+  flex: 1 1 9em;
+  float: none !important;
+  margin: .25em !important;
+  padding: 0 !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li > a,
+ul.navigation.actions:has(~ dl.subscription.index) > li > span {
+  box-sizing: border-box;
+  display: block !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: .5em .6em !important;
+  text-align: center;
+  white-space: normal !important;
+  width: 100% !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:link,
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:visited {
+  background: #2a0d14 !important;
+  border-color: #7a2433 !important;
+  color: #f0c6cc !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:hover,
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:focus {
+  background: #7a2433 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+dl.subscription.index {
+  margin: 1em 0 !important;
+}
+dl.subscription.index dt {
+  background: #1f1117 !important;
+  border: 1px solid #35222a !important;
+  border-bottom: 0 !important;
+  float: none !important;
+  margin: 1em 0 0 !important;
+  padding: .75em .9em .4em !important;
+  width: auto !important;
+}
+dl.subscription.index dd {
+  background: #1f1117 !important;
+  border: 1px solid #35222a !important;
+  border-top: 0 !important;
+  clear: both !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: .35em .9em .85em !important;
+  width: auto !important;
+}
+dl.subscription.index dd form {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+dl.subscription.index dd input[type="submit"] {
+  box-sizing: border-box;
+  display: block !important;
+  height: auto !important;
+  padding: .5em .8em !important;
+  text-align: center;
+  white-space: normal !important;
+  width: 100% !important;
+}
+
+/* Account forms: Change Username, Change Password, Change Email and
+   Edit Pseud (and any other plain form that is just a list of labels
+   and fields, like Reset Password). AO3 paints that list as a light grey
+   box with a pale frame and an inner shadow. Your pale label text and
+   AO3's own dark body text were both unreadable on it, the labels had
+   white lines under them, and the fields glowed and ran past the edge.
+   Now the list is one dark brass-framed panel in the same palette as
+   Edit My Profile: bone text, italic brass labels over a brass hairline,
+   and dark fields that stay inside the panel.
+   Edit My Profile keeps its own picture version and is left out by
+   name. Pop-ups and the header are left alone. ("[id="main"]" is #main
+   written without the extra weight of an ID, so the pop-up and profile
+   rules still win where they should.) */
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dt:not(.landmark) {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dt:not(.landmark) :is(label, abbr, span, strong) {
+  color: #c6a769 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd,
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd :is(p, span, label, strong, em, li) {
+  color: #d0c5b3 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd p.important {
+  color: #f3e5c3 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd :is(.footnote, .character_counter, .countdown, [class*="count"]) {
+  color: #a89a7e !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl :is(input[type="text"], input[type="password"], input[type="email"], input[type="search"], textarea, select) {
+  background-color: #0c0508 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl :is(input[type="text"], input[type="password"], input[type="email"], input[type="search"], textarea, select):focus {
+  border-color: #c6a769 !important;
+}
+
+/* Follow us: the block near the bottom of the home page (a heading, a
+   short note, and the Bluesky and Tumblr buttons). AO3 gives it a red
+   heading with a white line under it and bright brand-colored buttons,
+   which clash with everything else here. Now it is a framed panel with
+   the praying-skeleton floor mosaic from the show faintly behind it,
+   an engraved-caps heading over a brass rule, and quiet dark buttons
+   that go claret when touched.
+
+   The picture is images/follow-us.jpg in your GitHub repo (add it next
+   to header.png). It is already tinted claret and brass and faded at
+   its edges so it melts into the panel. To make it stronger or fainter,
+   edit the opacity (.3) in the second rule: 0 hides it, 1 is full
+   strength. To use another picture, change the file name in the url.
+   The box-sizing line matters: on a phone AO3 makes this block exactly
+   as wide as the page, and without it the padding and border get added
+   on top, so the panel sticks out on the right and Safari zooms the
+   whole page out to fit it. */
+div.social.module {
+  background: #12080b !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 1.6em 1.2em 1.8em !important;
+  position: relative;
+  text-align: center;
+  z-index: 0;
+}
+div.social.module:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/follow-us.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  bottom: 0;
+  content: "";
+  left: 0;
+  opacity: .3;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: -1;
+}
+/* A thin inner frame, like the border bands of the mosaic. */
+div.social.module:after {
+  border: 1px solid #4a3a24;
+  bottom: .45em;
+  content: "";
+  left: .45em;
+  position: absolute;
+  right: .45em;
+  top: .45em;
+  z-index: -1;
+}
+div.social.module > h3.heading {
+  border: 0 !important;
+  color: #f0e5d0 !important;
+  font-size: 1.15em !important;
+  font-weight: normal !important;
+  letter-spacing: .14em;
+  margin: 0 0 .6em !important;
+  padding: 0 !important;
+  text-align: center !important;
+  text-transform: uppercase;
+}
+div.social.module > h3.heading:after {
+  background: #c6a769;
+  content: "";
+  display: block;
+  height: 1px;
+  margin: .6em auto 0;
+  width: 3.5em;
+}
+div.social.module > p.note {
+  color: #d0c5b3 !important;
+  margin: 0 auto 1.2em !important;
+  max-width: 32em;
+}
+div.social.module > ul {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+div.social.module > ul > li {
+  display: block !important;
+  margin: .6em auto 0 !important;
+  max-width: 22em;
+}
+div.social.module a.resp-sharing-button__link {
+  border: 0 !important;
+  display: block !important;
+}
+div.social.module .resp-sharing-button {
+  background-color: rgba(18, 8, 11, .78) !important;
+  border: 1px solid #6b5530 !important;
+  border-radius: 3px !important;
+  color: #f0e5d0 !important;
+  padding: .7em 1em !important;
+  text-align: center;
+}
+div.social.module a.resp-sharing-button__link:hover .resp-sharing-button,
+div.social.module a.resp-sharing-button__link:focus .resp-sharing-button {
+  background-color: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+div.social.module .resp-sharing-button__icon--solid {
+  fill: #c6a769 !important;
+}
 
 /* 7b. SMALL REFERENCES TO THE SHOW ---------------------------------
    Quiet nods to Hannibal. CSS can only add text beside what AO3
@@ -784,18 +1071,47 @@ li.blurb.reading h4.viewed:after {
   text-transform: none;
 }
 
-/* Notes at the top of a work and chapter: the opening course. End
-   notes: the dessert course. Each label sits centered in the gap above
-   its notes box (the box gets a wider gap to hold it). To change the
-   gap, edit the 3.4em; to move the label up or down inside it, edit
-   the 1.35em. To drop the dashes, delete the \2014 pieces. */
-#workskin .notes.module {
+/* Notes: the first course and the last. Only two notes in a whole fic
+   get a label, so it reads like a menu and not a stamp.
+
+   - The opening course ("Antipasto" or one of its alternates) goes
+     above the first note a reader meets in the first chapter: the
+     work's own notes if it has any, otherwise chapter 1's notes.
+   - The dessert course ("Dolce" or one of its alternates) goes above
+     the first end note in the last chapter: that chapter's end notes,
+     or the work's end notes if the chapter has none.
+   A one-shot gets both. Every other note gets neither. This holds in
+   Entire Work view and in Chapter by Chapter view: AO3 leaves out the
+   "Next Chapter" link on the last chapter, and the skin reads that.
+
+   Which name shows: CSS cannot pick at random and AO3 skins cannot run
+   scripts, so the name comes from the last two digits of the fic's own
+   number (its work ID). A fic keeps the same course every time you open
+   it, and different fics get different ones. If the number cannot be
+   found on the page, you get Antipasto and Dolce.
+   Opening names: Ap\00e9ritif, Amuse-Bouche, Entr\00e9e, Sakizuke,
+   Antipasto, Aperitivo. Dessert names: Sorbet, Savoureux, Mizumono,
+   Dolce. To rename one, edit the word between the \2014 pieces in its
+   rule below. To drop the dashes, delete the \2014 pieces.
+
+   Each label sits centered in the gap above its notes box (a labeled
+   box gets a wider gap to hold it). To change the gap, edit the 3.4em;
+   to move the label up or down inside it, edit the 1.35em. Notes with
+   no label keep AO3's normal spacing. */
+
+#workskin > .preface.group > .notes.module:not(.end),
+#workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end),
+#main:not(:has(ul.work.navigation li.chapter.next)) #chapters > .chapter:last-child .end.notes.module,
+#main:not(:has(ul.work.navigation li.chapter.next)) #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module {
   margin-top: 3.4em !important;
   position: relative;
 }
-#workskin .notes.module:before {
+
+#workskin > .preface.group > .notes.module:not(.end):before,
+#workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end):before,
+#main:not(:has(ul.work.navigation li.chapter.next)) #chapters > .chapter:last-child .end.notes.module:before,
+#main:not(:has(ul.work.navigation li.chapter.next)) #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module:before {
   bottom: 100%;
-  content: "\2014  Antipasto  \2014";
   display: block;
   font-size: .85em;
   left: 0;
@@ -805,7 +1121,112 @@ li.blurb.reading h4.viewed:after {
   right: 0;
   text-align: center;
 }
-#workskin .end.notes.module:before { content: "\2014  Dolce  \2014"; }
+
+#workskin > .preface.group > .notes.module:not(.end):before,
+#workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end):before { content: "\2014  Antipasto  \2014"; }
+
+#main:not(:has(ul.work.navigation li.chapter.next)) #chapters > .chapter:last-child .end.notes.module:before,
+#main:not(:has(ul.work.navigation li.chapter.next)) #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module:before { content: "\2014  Dolce  \2014"; }
+
+/* Opening-course names, chosen by the fic's last two digits. */
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="00"], [value$="06"], [value$="12"], [value$="18"],
+      [value$="24"], [value$="30"], [value$="36"], [value$="42"],
+      [value$="48"], [value$="54"], [value$="60"], [value$="66"],
+      [value$="72"], [value$="78"], [value$="84"], [value$="90"],
+      [value$="96"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Ap\0000e9ritif  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="01"], [value$="07"], [value$="13"], [value$="19"],
+      [value$="25"], [value$="31"], [value$="37"], [value$="43"],
+      [value$="49"], [value$="55"], [value$="61"], [value$="67"],
+      [value$="73"], [value$="79"], [value$="85"], [value$="91"],
+      [value$="97"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Amuse-Bouche  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="02"], [value$="08"], [value$="14"], [value$="20"],
+      [value$="26"], [value$="32"], [value$="38"], [value$="44"],
+      [value$="50"], [value$="56"], [value$="62"], [value$="68"],
+      [value$="74"], [value$="80"], [value$="86"], [value$="92"],
+      [value$="98"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Entr\0000e9e  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="03"], [value$="09"], [value$="15"], [value$="21"],
+      [value$="27"], [value$="33"], [value$="39"], [value$="45"],
+      [value$="51"], [value$="57"], [value$="63"], [value$="69"],
+      [value$="75"], [value$="81"], [value$="87"], [value$="93"],
+      [value$="99"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Sakizuke  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="04"], [value$="10"], [value$="16"], [value$="22"],
+      [value$="28"], [value$="34"], [value$="40"], [value$="46"],
+      [value$="52"], [value$="58"], [value$="64"], [value$="70"],
+      [value$="76"], [value$="82"], [value$="88"], [value$="94"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Antipasto  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="05"], [value$="11"], [value$="17"], [value$="23"],
+      [value$="29"], [value$="35"], [value$="41"], [value$="47"],
+      [value$="53"], [value$="59"], [value$="65"], [value$="71"],
+      [value$="77"], [value$="83"], [value$="89"], [value$="95"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Aperitivo  \2014";
+}
+
+/* Dessert-course names, chosen by the fic's last two digits. */
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="00"], [value$="01"], [value$="02"], [value$="03"],
+      [value$="04"], [value$="05"], [value$="06"], [value$="07"],
+      [value$="08"], [value$="09"], [value$="10"], [value$="11"],
+      [value$="12"], [value$="13"], [value$="14"], [value$="15"],
+      [value$="16"], [value$="17"], [value$="18"], [value$="19"],
+      [value$="20"], [value$="21"], [value$="22"], [value$="23"],
+      [value$="24"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Sorbet  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="25"], [value$="26"], [value$="27"], [value$="28"],
+      [value$="29"], [value$="30"], [value$="31"], [value$="32"],
+      [value$="33"], [value$="34"], [value$="35"], [value$="36"],
+      [value$="37"], [value$="38"], [value$="39"], [value$="40"],
+      [value$="41"], [value$="42"], [value$="43"], [value$="44"],
+      [value$="45"], [value$="46"], [value$="47"], [value$="48"],
+      [value$="49"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Savoureux  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="50"], [value$="51"], [value$="52"], [value$="53"],
+      [value$="54"], [value$="55"], [value$="56"], [value$="57"],
+      [value$="58"], [value$="59"], [value$="60"], [value$="61"],
+      [value$="62"], [value$="63"], [value$="64"], [value$="65"],
+      [value$="66"], [value$="67"], [value$="68"], [value$="69"],
+      [value$="70"], [value$="71"], [value$="72"], [value$="73"],
+      [value$="74"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Mizumono  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="75"], [value$="76"], [value$="77"], [value$="78"],
+      [value$="79"], [value$="80"], [value$="81"], [value$="82"],
+      [value$="83"], [value$="84"], [value$="85"], [value$="86"],
+      [value$="87"], [value$="88"], [value$="89"], [value$="90"],
+      [value$="91"], [value$="92"], [value$="93"], [value$="94"],
+      [value$="95"], [value$="96"], [value$="97"], [value$="98"],
+      [value$="99"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Dolce  \2014";
+}
 
 /* Comments: Freddie Lounds' site. Shows above the comment thread
    once the comments are opened. */
@@ -839,7 +1260,7 @@ li.blurb.reading h4.viewed:after {
 }
 
 
-/* 7b. PICTURES ----------------------------------------------------- */
+/* 7c. PICTURES ----------------------------------------------------- */
 
 /* Home page, "Find your favorites": a small card, with Will and Winston
    standing in its bottom-right corner so the flat bottom of the picture
@@ -959,6 +1380,15 @@ li.blurb.reading h4.viewed:after {
 
 /* 8. POPUPS AND AUTOCOMPLETE --------------------------------------- */
 
+/* Three painted boxes live here: the pop-up window, the bookmark form
+   that opens under a work, and Edit My Profile. Each rule is written
+   once, with :is() folding similar selectors together: "#modal :is(h2,
+   legend)" means the same as "#modal h2, #modal legend". Every fold
+   keeps exactly the specificity of the long form it replaced, so the
+   rules win and lose against each other as before. If you add to a
+   fold, add only the same kind of selector (all tags, or all
+   attributes), or one rule can start beating its neighbors. */
+
 .ui-dialog, .ui-widget-content, .ui-tooltip, .ui-menu, ul.ui-autocomplete {
   background: #1a0e12 !important;
   border-color: #6b5530 !important;
@@ -1009,39 +1439,18 @@ dialog *,
 }
 
 /* One frame only: no boxes inside the box, no focus rings on them. */
-#modal div,
-#modal form,
-#modal fieldset,
-#modal section,
-#modal dl,
-#modal dd,
-#modal .content,
-#modal .footer,
-dialog div,
-dialog form,
-dialog fieldset,
-dialog section,
-dialog dl,
-dialog dd,
-dialog .content,
-dialog .footer,
-[role="dialog"] div,
-[role="dialog"] form,
-[role="dialog"] fieldset,
-[role="dialog"] section,
-[role="dialog"] dl,
-[role="dialog"] dd,
-[role="dialog"] .content,
-[role="dialog"] .footer {
+#modal :is(div, form, fieldset, section, dl, dd),
+#modal :is(.content, .footer),
+dialog :is(div, form, fieldset, section, dl, dd),
+dialog :is(.content, .footer),
+[role="dialog"] :is(div, form, fieldset, section, dl, dd),
+[role="dialog"] :is(.content, .footer) {
   border: 0 !important;
   outline: 0 !important;
 }
-#modal .content,
-#modal .footer,
-dialog .content,
-dialog .footer,
-[role="dialog"] .content,
-[role="dialog"] .footer {
+#modal :is(.content, .footer),
+dialog :is(.content, .footer),
+[role="dialog"] :is(.content, .footer) {
   margin-left: 0 !important;
   margin-right: 0 !important;
   padding-left: 0 !important;
@@ -1059,24 +1468,9 @@ dialog footer,
 }
 
 /* Section names (Notes, Your tags, Add to collections) and the title. */
-#modal h2,
-#modal h3,
-#modal h4,
-#modal h5,
-#modal legend,
-#modal dt,
-dialog h2,
-dialog h3,
-dialog h4,
-dialog h5,
-dialog legend,
-dialog dt,
-[role="dialog"] h2,
-[role="dialog"] h3,
-[role="dialog"] h4,
-[role="dialog"] h5,
-[role="dialog"] legend,
-[role="dialog"] dt {
+#modal :is(h2, h3, h4, h5, legend, dt),
+dialog :is(h2, h3, h4, h5, legend, dt),
+[role="dialog"] :is(h2, h3, h4, h5, legend, dt) {
   border-bottom: 1px solid #6b5530 !important;
   color: #c6a769 !important;
   font-style: italic !important;
@@ -1097,15 +1491,9 @@ dialog a:focus,
 [role="dialog"] a:focus { color: #f3e5c3 !important; }
 
 /* Fields: dark, with the same brass hairline as the comment box. */
-#modal input,
-#modal textarea,
-#modal select,
-dialog input,
-dialog textarea,
-dialog select,
-[role="dialog"] input,
-[role="dialog"] textarea,
-[role="dialog"] select {
+#modal :is(input, textarea, select),
+dialog :is(input, textarea, select),
+[role="dialog"] :is(input, textarea, select) {
   background-color: #0c0508 !important;
   border: 1px solid #6b5530 !important;
   box-sizing: border-box !important;
@@ -1115,44 +1503,32 @@ dialog select,
 #modal textarea,
 dialog textarea,
 [role="dialog"] textarea { width: 100% !important; }
-#modal input:focus,
-#modal textarea:focus,
-#modal select:focus,
-dialog input:focus,
-dialog textarea:focus,
-dialog select:focus,
-[role="dialog"] input:focus,
-[role="dialog"] textarea:focus,
-[role="dialog"] select:focus { border-color: #c6a769 !important; }
-#modal input[type="checkbox"],
-#modal input[type="radio"],
-dialog input[type="checkbox"],
-dialog input[type="radio"],
-[role="dialog"] input[type="checkbox"],
-[role="dialog"] input[type="radio"] {
+#modal :is(input, textarea, select):focus,
+dialog :is(input, textarea, select):focus,
+[role="dialog"] :is(input, textarea, select):focus { border-color: #c6a769 !important; }
+#modal input:is([type="checkbox"], [type="radio"]),
+dialog input:is([type="checkbox"], [type="radio"]),
+[role="dialog"] input:is([type="checkbox"], [type="radio"]) {
   background-color: transparent !important;
   border: 0 !important;
 }
 
 /* Buttons and the close button match the rest of the skin. */
-#modal input[type="submit"],
-#modal input[type="button"],
+#modal input:is([type="submit"], [type="button"]),
 #modal button,
 #modal a.action:link,
 #modal a.action:visited,
 #modal .actions a:link,
 #modal .actions a:visited,
 #modal [class*="clos"],
-dialog input[type="submit"],
-dialog input[type="button"],
+dialog input:is([type="submit"], [type="button"]),
 dialog button,
 dialog a.action:link,
 dialog a.action:visited,
 dialog .actions a:link,
 dialog .actions a:visited,
 dialog [class*="clos"],
-[role="dialog"] input[type="submit"],
-[role="dialog"] input[type="button"],
+[role="dialog"] input:is([type="submit"], [type="button"]),
 [role="dialog"] button,
 [role="dialog"] a.action:link,
 [role="dialog"] a.action:visited,
@@ -1163,20 +1539,17 @@ dialog [class*="clos"],
   border: 1px solid #5a2430 !important;
   color: #dccfae !important;
 }
-#modal input[type="submit"]:hover,
-#modal input[type="button"]:hover,
+#modal input:is([type="submit"], [type="button"]):hover,
 #modal button:hover,
 #modal a.action:hover,
 #modal .actions a:hover,
 #modal [class*="clos"]:hover,
-dialog input[type="submit"]:hover,
-dialog input[type="button"]:hover,
+dialog input:is([type="submit"], [type="button"]):hover,
 dialog button:hover,
 dialog a.action:hover,
 dialog .actions a:hover,
 dialog [class*="clos"]:hover,
-[role="dialog"] input[type="submit"]:hover,
-[role="dialog"] input[type="button"]:hover,
+[role="dialog"] input:is([type="submit"], [type="button"]):hover,
 [role="dialog"] button:hover,
 [role="dialog"] a.action:hover,
 [role="dialog"] .actions a:hover,
@@ -1194,8 +1567,7 @@ dialog [class*="clos"]:hover,
    see-through layers, dark fields. More painting: lower the .74. Less:
    raise it. Which part of the painting shows: the 12% (0 = top,
    100 = bottom). The box is capped at 46em wide and centered. */
-form.new_bookmark,
-form.edit_bookmark,
+form:is(.new_bookmark, .edit_bookmark),
 form:has(textarea[name="bookmark[notes]"]),
 form:has(#bookmark_notes) {
   background-color: #1a0e12 !important;
@@ -1215,8 +1587,7 @@ form:has(#bookmark_notes) {
 }
 
 /* Every layer inside lets the painting show through. */
-form.new_bookmark *,
-form.edit_bookmark *,
+form:is(.new_bookmark, .edit_bookmark) *,
 form:has(textarea[name="bookmark[notes]"]) *,
 form:has(#bookmark_notes) * {
   background-color: transparent !important;
@@ -1226,8 +1597,7 @@ form:has(#bookmark_notes) * {
 }
 
 /* One frame only: no box inside the box. */
-form.new_bookmark fieldset,
-form.edit_bookmark fieldset,
+form:is(.new_bookmark, .edit_bookmark) fieldset,
 form:has(textarea[name="bookmark[notes]"]) fieldset,
 form:has(#bookmark_notes) fieldset {
   border: 0 !important;
@@ -1237,104 +1607,50 @@ form:has(#bookmark_notes) fieldset {
 }
 
 /* The title and the section names (Notes, Your tags, Add to collections). */
-form.new_bookmark h2,
-form.new_bookmark h3,
-form.new_bookmark h4,
-form.new_bookmark h5,
-form.new_bookmark legend,
-form.new_bookmark dt,
-form.edit_bookmark h2,
-form.edit_bookmark h3,
-form.edit_bookmark h4,
-form.edit_bookmark h5,
-form.edit_bookmark legend,
-form.edit_bookmark dt,
-form:has(textarea[name="bookmark[notes]"]) h2,
-form:has(textarea[name="bookmark[notes]"]) h3,
-form:has(textarea[name="bookmark[notes]"]) h4,
-form:has(textarea[name="bookmark[notes]"]) h5,
-form:has(textarea[name="bookmark[notes]"]) legend,
-form:has(textarea[name="bookmark[notes]"]) dt,
-form:has(#bookmark_notes) h2,
-form:has(#bookmark_notes) h3,
-form:has(#bookmark_notes) h4,
-form:has(#bookmark_notes) h5,
-form:has(#bookmark_notes) legend,
-form:has(#bookmark_notes) dt {
+form:is(.new_bookmark, .edit_bookmark) :is(h2, h3, h4, h5, legend, dt),
+form:has(textarea[name="bookmark[notes]"]) :is(h2, h3, h4, h5, legend, dt),
+form:has(#bookmark_notes) :is(h2, h3, h4, h5, legend, dt) {
   border-bottom: 1px solid #6b5530 !important;
   color: #c6a769 !important;
   font-style: italic !important;
   font-weight: normal !important;
   padding-bottom: .2em !important;
 }
-form.new_bookmark a:link,
-form.new_bookmark a:visited,
-form.edit_bookmark a:link,
-form.edit_bookmark a:visited,
+form:is(.new_bookmark, .edit_bookmark) a:link,
+form:is(.new_bookmark, .edit_bookmark) a:visited,
 form:has(textarea[name="bookmark[notes]"]) a:link,
 form:has(textarea[name="bookmark[notes]"]) a:visited,
 form:has(#bookmark_notes) a:link,
 form:has(#bookmark_notes) a:visited { color: #c6a769 !important; }
-form.new_bookmark a:hover,
-form.new_bookmark a:focus,
-form.edit_bookmark a:hover,
-form.edit_bookmark a:focus,
+form:is(.new_bookmark, .edit_bookmark) a:hover,
+form:is(.new_bookmark, .edit_bookmark) a:focus,
 form:has(textarea[name="bookmark[notes]"]) a:hover,
 form:has(textarea[name="bookmark[notes]"]) a:focus,
 form:has(#bookmark_notes) a:hover,
 form:has(#bookmark_notes) a:focus { color: #f3e5c3 !important; }
 
 /* Fields: dark, with the same brass hairline as the comment box. */
-form.new_bookmark input,
-form.new_bookmark textarea,
-form.new_bookmark select,
-form.edit_bookmark input,
-form.edit_bookmark textarea,
-form.edit_bookmark select,
-form:has(textarea[name="bookmark[notes]"]) input,
-form:has(textarea[name="bookmark[notes]"]) textarea,
-form:has(textarea[name="bookmark[notes]"]) select,
-form:has(#bookmark_notes) input,
-form:has(#bookmark_notes) textarea,
-form:has(#bookmark_notes) select {
+form:is(.new_bookmark, .edit_bookmark) :is(input, textarea, select),
+form:has(textarea[name="bookmark[notes]"]) :is(input, textarea, select),
+form:has(#bookmark_notes) :is(input, textarea, select) {
   background-color: #0c0508 !important;
   border: 1px solid #6b5530 !important;
   box-sizing: border-box !important;
   color: #e6dac6 !important;
   max-width: 100% !important;
 }
-form.new_bookmark textarea,
-form.new_bookmark input[type="text"],
-form.new_bookmark input[type="search"],
-form.edit_bookmark textarea,
-form.edit_bookmark input[type="text"],
-form.edit_bookmark input[type="search"],
+form:is(.new_bookmark, .edit_bookmark) textarea,
+form:is(.new_bookmark, .edit_bookmark) input:is([type="text"], [type="search"]),
 form:has(textarea[name="bookmark[notes]"]) textarea,
-form:has(textarea[name="bookmark[notes]"]) input[type="text"],
-form:has(textarea[name="bookmark[notes]"]) input[type="search"],
+form:has(textarea[name="bookmark[notes]"]) input:is([type="text"], [type="search"]),
 form:has(#bookmark_notes) textarea,
-form:has(#bookmark_notes) input[type="text"],
-form:has(#bookmark_notes) input[type="search"] { width: 100% !important; }
-form.new_bookmark input:focus,
-form.new_bookmark textarea:focus,
-form.new_bookmark select:focus,
-form.edit_bookmark input:focus,
-form.edit_bookmark textarea:focus,
-form.edit_bookmark select:focus,
-form:has(textarea[name="bookmark[notes]"]) input:focus,
-form:has(textarea[name="bookmark[notes]"]) textarea:focus,
-form:has(textarea[name="bookmark[notes]"]) select:focus,
-form:has(#bookmark_notes) input:focus,
-form:has(#bookmark_notes) textarea:focus,
-form:has(#bookmark_notes) select:focus { border-color: #c6a769 !important; }
-form.new_bookmark input[type="checkbox"],
-form.new_bookmark input[type="radio"],
-form.edit_bookmark input[type="checkbox"],
-form.edit_bookmark input[type="radio"],
-form:has(textarea[name="bookmark[notes]"]) input[type="checkbox"],
-form:has(textarea[name="bookmark[notes]"]) input[type="radio"],
-form:has(#bookmark_notes) input[type="checkbox"],
-form:has(#bookmark_notes) input[type="radio"] {
+form:has(#bookmark_notes) input:is([type="text"], [type="search"]) { width: 100% !important; }
+form:is(.new_bookmark, .edit_bookmark) :is(input, textarea, select):focus,
+form:has(textarea[name="bookmark[notes]"]) :is(input, textarea, select):focus,
+form:has(#bookmark_notes) :is(input, textarea, select):focus { border-color: #c6a769 !important; }
+form:is(.new_bookmark, .edit_bookmark) input:is([type="checkbox"], [type="radio"]),
+form:has(textarea[name="bookmark[notes]"]) input:is([type="checkbox"], [type="radio"]),
+form:has(#bookmark_notes) input:is([type="checkbox"], [type="radio"]) {
   background-color: transparent !important;
   border: 0 !important;
 }
@@ -1348,8 +1664,7 @@ form:has(#bookmark_notes) input[type="radio"] {
    the picture stays a good size. (Width: the 46em in the first rule.) 
    More picture: lower the .66 veil (and the .4 on the fields). Less
    picture: raise them. */
-form:has(textarea[name*="about_me"]),
-form:has(textarea[id*="about_me"]) {
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) {
   background-color: #1a0e12 !important;
   background-image: linear-gradient(rgba(26, 14, 18, .66), rgba(26, 14, 18, .66)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/hannibal-cooking.jpg") !important;
   background-position: center !important;
@@ -1370,8 +1685,7 @@ form:has(textarea[id*="about_me"]) {
 }
 
 /* Every layer inside lets the picture show through. */
-form:has(textarea[name*="about_me"]) *,
-form:has(textarea[id*="about_me"]) * {
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) * {
   background-color: transparent !important;
   box-shadow: none !important;
   color: #d0c5b3 !important;
@@ -1379,8 +1693,7 @@ form:has(textarea[id*="about_me"]) * {
 }
 
 /* One frame only: no box inside the box. */
-form:has(textarea[name*="about_me"]) fieldset,
-form:has(textarea[id*="about_me"]) fieldset {
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) fieldset {
   border: 0 !important;
   margin: 0 !important;
   outline: 0 !important;
@@ -1390,69 +1703,42 @@ form:has(textarea[id*="about_me"]) fieldset {
 /* No leftover frames: AO3 draws a white frame on one of the layers just
    inside the form. The two layers under the form lose any frame; the
    labels and the fields keep theirs. */
-form:has(textarea[name*="about_me"]) > *:not(input):not(textarea):not(select):not(button):not(legend),
-form:has(textarea[id*="about_me"]) > *:not(input):not(textarea):not(select):not(button):not(legend),
-form:has(textarea[name*="about_me"]) > * > *:not(input):not(textarea):not(select):not(button):not(legend):not(dt):not(dd),
-form:has(textarea[id*="about_me"]) > * > *:not(input):not(textarea):not(select):not(button):not(legend):not(dt):not(dd) {
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) > *:not(input):not(textarea):not(select):not(button):not(legend),
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) > * > *:not(input):not(textarea):not(select):not(button):not(legend):not(dt):not(dd) {
   border: 0 !important;
   box-shadow: none !important;
   outline: 0 !important;
 }
 
 /* The labels (Title, About Me). */
-form:has(textarea[name*="about_me"]) legend,
-form:has(textarea[name*="about_me"]) dt,
-form:has(textarea[name*="about_me"]) h3,
-form:has(textarea[name*="about_me"]) h4,
-form:has(textarea[id*="about_me"]) legend,
-form:has(textarea[id*="about_me"]) dt,
-form:has(textarea[id*="about_me"]) h3,
-form:has(textarea[id*="about_me"]) h4 {
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) :is(legend, dt, h3, h4) {
   border-bottom: 1px solid #6b5530 !important;
   color: #c6a769 !important;
   font-style: italic !important;
   font-weight: normal !important;
   padding-bottom: .2em !important;
 }
-form:has(textarea[name*="about_me"]) a:link,
-form:has(textarea[name*="about_me"]) a:visited,
-form:has(textarea[id*="about_me"]) a:link,
-form:has(textarea[id*="about_me"]) a:visited { color: #c6a769 !important; }
-form:has(textarea[name*="about_me"]) a:hover,
-form:has(textarea[name*="about_me"]) a:focus,
-form:has(textarea[id*="about_me"]) a:hover,
-form:has(textarea[id*="about_me"]) a:focus { color: #f3e5c3 !important; }
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:link,
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:visited { color: #c6a769 !important; }
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:hover,
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:focus { color: #f3e5c3 !important; }
 
 /* Fields: dark but see-through, with the same brass hairline as the
    comment box. */
-form:has(textarea[name*="about_me"]) input,
-form:has(textarea[name*="about_me"]) textarea,
-form:has(textarea[name*="about_me"]) select,
-form:has(textarea[id*="about_me"]) input,
-form:has(textarea[id*="about_me"]) textarea,
-form:has(textarea[id*="about_me"]) select {
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) :is(input, textarea, select) {
   background-color: rgba(12, 5, 8, .4) !important;
   border: 1px solid #6b5530 !important;
   box-sizing: border-box !important;
   color: #e6dac6 !important;
   max-width: 100% !important;
 }
-form:has(textarea[name*="about_me"]) textarea,
-form:has(textarea[name*="about_me"]) input[type="text"],
-form:has(textarea[id*="about_me"]) textarea,
-form:has(textarea[id*="about_me"]) input[type="text"] { width: 100% !important; }
-form:has(textarea[name*="about_me"]) input:focus,
-form:has(textarea[name*="about_me"]) textarea:focus,
-form:has(textarea[name*="about_me"]) select:focus,
-form:has(textarea[id*="about_me"]) input:focus,
-form:has(textarea[id*="about_me"]) textarea:focus,
-form:has(textarea[id*="about_me"]) select:focus { border-color: #c6a769 !important; }
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) textarea,
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) input[type="text"] { width: 100% !important; }
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) :is(input, textarea, select):focus { border-color: #c6a769 !important; }
 
 /* The Update button keeps its claret look. */
-form:has(textarea[name*="about_me"]) input[type="submit"],
-form:has(textarea[name*="about_me"]) button,
-form:has(textarea[id*="about_me"]) input[type="submit"],
-form:has(textarea[id*="about_me"]) button {
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) input[type="submit"],
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) button {
   background-color: #2a161c !important;
   border: 1px solid #5a2430 !important;
   color: #f3e5c3 !important;
@@ -1460,32 +1746,21 @@ form:has(textarea[id*="about_me"]) button {
 }
 
 /* Buttons and the close button match the rest of the skin. */
-form.new_bookmark input[type="submit"],
-form.new_bookmark input[type="button"],
-form.new_bookmark button,
-form.new_bookmark a.action:link,
-form.new_bookmark a.action:visited,
-form.new_bookmark .actions a:link,
-form.new_bookmark .actions a:visited,
-form.new_bookmark [class*="clos"],
-form.edit_bookmark input[type="submit"],
-form.edit_bookmark input[type="button"],
-form.edit_bookmark button,
-form.edit_bookmark a.action:link,
-form.edit_bookmark a.action:visited,
-form.edit_bookmark .actions a:link,
-form.edit_bookmark .actions a:visited,
-form.edit_bookmark [class*="clos"],
-form:has(textarea[name="bookmark[notes]"]) input[type="submit"],
-form:has(textarea[name="bookmark[notes]"]) input[type="button"],
+form:is(.new_bookmark, .edit_bookmark) input:is([type="submit"], [type="button"]),
+form:is(.new_bookmark, .edit_bookmark) button,
+form:is(.new_bookmark, .edit_bookmark) a.action:link,
+form:is(.new_bookmark, .edit_bookmark) a.action:visited,
+form:is(.new_bookmark, .edit_bookmark) .actions a:link,
+form:is(.new_bookmark, .edit_bookmark) .actions a:visited,
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"],
+form:has(textarea[name="bookmark[notes]"]) input:is([type="submit"], [type="button"]),
 form:has(textarea[name="bookmark[notes]"]) button,
 form:has(textarea[name="bookmark[notes]"]) a.action:link,
 form:has(textarea[name="bookmark[notes]"]) a.action:visited,
 form:has(textarea[name="bookmark[notes]"]) .actions a:link,
 form:has(textarea[name="bookmark[notes]"]) .actions a:visited,
 form:has(textarea[name="bookmark[notes]"]) [class*="clos"],
-form:has(#bookmark_notes) input[type="submit"],
-form:has(#bookmark_notes) input[type="button"],
+form:has(#bookmark_notes) input:is([type="submit"], [type="button"]),
 form:has(#bookmark_notes) button,
 form:has(#bookmark_notes) a.action:link,
 form:has(#bookmark_notes) a.action:visited,
@@ -1496,26 +1771,17 @@ form:has(#bookmark_notes) [class*="clos"] {
   border: 1px solid #5a2430 !important;
   color: #dccfae !important;
 }
-form.new_bookmark input[type="submit"]:hover,
-form.new_bookmark input[type="button"]:hover,
-form.new_bookmark button:hover,
-form.new_bookmark a.action:hover,
-form.new_bookmark .actions a:hover,
-form.new_bookmark [class*="clos"]:hover,
-form.edit_bookmark input[type="submit"]:hover,
-form.edit_bookmark input[type="button"]:hover,
-form.edit_bookmark button:hover,
-form.edit_bookmark a.action:hover,
-form.edit_bookmark .actions a:hover,
-form.edit_bookmark [class*="clos"]:hover,
-form:has(textarea[name="bookmark[notes]"]) input[type="submit"]:hover,
-form:has(textarea[name="bookmark[notes]"]) input[type="button"]:hover,
+form:is(.new_bookmark, .edit_bookmark) input:is([type="submit"], [type="button"]):hover,
+form:is(.new_bookmark, .edit_bookmark) button:hover,
+form:is(.new_bookmark, .edit_bookmark) a.action:hover,
+form:is(.new_bookmark, .edit_bookmark) .actions a:hover,
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"]:hover,
+form:has(textarea[name="bookmark[notes]"]) input:is([type="submit"], [type="button"]):hover,
 form:has(textarea[name="bookmark[notes]"]) button:hover,
 form:has(textarea[name="bookmark[notes]"]) a.action:hover,
 form:has(textarea[name="bookmark[notes]"]) .actions a:hover,
 form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:hover,
-form:has(#bookmark_notes) input[type="submit"]:hover,
-form:has(#bookmark_notes) input[type="button"]:hover,
+form:has(#bookmark_notes) input:is([type="submit"], [type="button"]):hover,
 form:has(#bookmark_notes) button:hover,
 form:has(#bookmark_notes) a.action:hover,
 form:has(#bookmark_notes) .actions a:hover,
@@ -1528,30 +1794,12 @@ form:has(#bookmark_notes) [class*="clos"]:hover {
 
 /* The close button was boxed twice (its wrapper and the button inside
    it). The wrapper now stays plain, so only the button has a box. */
-form.new_bookmark [class*="clos"]:has(a),
-form.new_bookmark [class*="clos"]:has(a):hover,
-form.new_bookmark [class*="clos"]:has(button),
-form.new_bookmark [class*="clos"]:has(button):hover,
-form.new_bookmark [class*="clos"]:has(input),
-form.new_bookmark [class*="clos"]:has(input):hover,
-form.edit_bookmark [class*="clos"]:has(a),
-form.edit_bookmark [class*="clos"]:has(a):hover,
-form.edit_bookmark [class*="clos"]:has(button),
-form.edit_bookmark [class*="clos"]:has(button):hover,
-form.edit_bookmark [class*="clos"]:has(input),
-form.edit_bookmark [class*="clos"]:has(input):hover,
-form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(a),
-form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(a):hover,
-form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(button),
-form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(button):hover,
-form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(input),
-form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(input):hover,
-form:has(#bookmark_notes) [class*="clos"]:has(a),
-form:has(#bookmark_notes) [class*="clos"]:has(a):hover,
-form:has(#bookmark_notes) [class*="clos"]:has(button),
-form:has(#bookmark_notes) [class*="clos"]:has(button):hover,
-form:has(#bookmark_notes) [class*="clos"]:has(input),
-form:has(#bookmark_notes) [class*="clos"]:has(input):hover {
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"]:has(:is(a, button, input)),
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"]:has(:is(a, button, input)):hover,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(:is(a, button, input)),
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(:is(a, button, input)):hover,
+form:has(#bookmark_notes) [class*="clos"]:has(:is(a, button, input)),
+form:has(#bookmark_notes) [class*="clos"]:has(:is(a, button, input)):hover {
   background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
