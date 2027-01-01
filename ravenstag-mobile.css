@@ -1,0 +1,299 @@
+/* ==================================================================
+   RAVENSTAG MOBILE (add-on skin)  -  the picture header for phones
+
+   The phone header, plus the Dashboard menu with Hannibal at his
+   desk. It goes with the main skin "Ravenstag" and does nothing on
+   its own.
+
+   SET UP (details in the setup guide):
+   1. Create a new site skin named "Ravenstag Mobile" and paste this.
+   2. Advanced > Choose @media: tick ONLY
+      "only screen and (max-width: 42em)" and untick "all".
+   3. Advanced > Add parent skin: pick the main "Ravenstag" skin.
+   4. Submit, then press Use on THIS skin (not the main one).
+
+   AO3 loads the parent first and this skin after it, so these rules
+   win on phones. On wide screens this skin switches itself off and
+   the desktop banner from the main skin shows.
+   ================================================================== */
+
+/* The header stops growing at 44em and centers. It is also laid out as
+   a column, which is what lets the greeting row sit above the picture
+   (the greeting rules are in the main skin) without moving anything in the page. */
+#header {
+  display: flex !important;
+  flex-direction: column;
+  max-width: 44em;
+}
+
+/* 9. HEADER ART --------------------------------------------------
+   Top to bottom: a solid greeting row (your avatar, Hi you, Post,
+   Log Out), then your picture (edge to edge, at its true 8 by 3
+   shape, nothing cropped and nothing covering it but the name), then
+   the menu band: Fandoms / Browse / Search / About on the left, the
+   search box and button on the right (on the next line, since a phone
+   is too narrow for both at once).
+
+   The picture is images/header.png in the GitHub repo. The 37.5% in
+   the padding line of the first rule is its height divided by its
+   width (768 / 2048); if you ever swap in a picture of a different
+   shape, change it to match (height / width x 100).
+
+   Name: a small pill in the top-left of the picture, a see-through
+   dark capsule holding the AO3 logo and the words. The logo is the
+   picture file images/logo-gold.png in your GitHub repo (already gold).
+     Pill: the dark layer is rgba(21, 10, 14, .5); the last number is
+     its strength (1 = solid, 0 = invisible). Its position is the
+     left 20px and top 11px in the name rule.
+     Text: the 14px sets the size of everything in the pill, because
+     the logo and the spacing are measured in em (relative to it).
+     Color: the #f1d9a4 (a gold taken from the candlelight in the
+     photo). Try #ece1cc for ivory or #e8b66a for amber. The logo file
+     stays the old gold until it is remade: tell me the new color.
+     Logo size: the 1.3em height and 1.9em width in the logo rule.
+     Font: a formal script. The picture's lettering cannot be loaded
+     as a font on AO3, so this uses script fonts the device already
+     has: Snell Roundhand on Apple devices, then others where they
+     exist, then the browser's own "cursive". To try another look on
+     an iPhone or iPad, move "Savoye LET" (thinner, more flourish) or
+     Zapfino (very swashy and wide; lower the size to about 10px) to
+     the front of the list. Script letters join up, so keep
+     letter-spacing at 0.
+   Greeting row: its rules are in section 9 of the main skin.
+   On wide screens the header stops growing at 44em and centers.
+   ------------------------------------------------------------------ */
+
+#header h1.heading {
+  background-color: #12080b !important;
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/header.png") !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  box-sizing: border-box !important;
+  clear: both !important;
+  display: block !important;
+  flex: none !important;
+  float: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: 37.5% 0 0 !important;
+  position: relative !important;
+  text-align: inherit !important;
+  width: auto !important;
+}
+
+/* The site name: a small see-through pill in the top-left of the
+   picture, with the AO3 logo to the left of the words. */
+#header h1.heading a:link, #header h1.heading a:visited {
+  background: rgba(21, 10, 14, .5) !important;
+  border: 0 !important;
+  border-radius: 2em !important;
+  color: #f1d9a4 !important;
+  display: block !important;
+  font-family: "Snell Roundhand", "Savoye LET", "Apple Chancery", "Edwardian Script ITC", "Monotype Corsiva", "Lucida Calligraphy", cursive !important;
+  font-size: 14px !important;
+  font-weight: normal !important;
+  left: 20px !important;
+  letter-spacing: 0 !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+  padding: .35em .85em .35em .6em !important;
+  position: absolute !important;
+  text-align: left !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+  top: 11px !important;
+  white-space: nowrap !important;
+  width: auto !important;
+}
+/* The gold AO3 logo, in line before the words. */
+#header h1.heading a:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/logo-gold.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "" !important;
+  display: inline-block !important;
+  height: 1.3em;
+  margin: 0 .3em 0 0 !important;
+  padding: 0 !important;
+  vertical-align: middle;
+  width: 1.9em;
+}
+#header h1.heading a:hover { color: #fff3d6 !important; }
+#header h1.heading a:focus { color: #f1d9a4 !important; }
+#header h1.heading a:after { content: none !important; }
+
+/* The menu band, like the original AO3: Fandoms / Browse / Search /
+   About start at the left edge (AO3 gives the first one a 2em margin
+   and every link 0.75em of padding; the .2em of band padding plus
+   that 0.75em lines the word "Fandoms" up with the name above it),
+   and the search box and button sit at the right edge on their own
+   row under them. */
+#header ul.primary {
+  display: block !important;
+  padding: .15em .8em .15em .2em !important;
+  text-align: left !important;
+}
+#header ul.primary > li:first-of-type {
+  margin-left: 0 !important;
+}
+#header ul.primary > li:not(.search) {
+  display: inline-block !important;
+  float: none !important;
+}
+#header ul.primary li.search {
+  clear: both !important;
+  display: block !important;
+  float: none !important;
+  padding: .1em 0 !important;
+  text-align: right !important;
+  width: auto !important;
+}
+#header .search form, #header .search fieldset, #header .search p {
+  float: none !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  text-align: right !important;
+  width: auto !important;
+}
+
+/* The big red logo image stays hidden; the gold layer above replaces it. */
+#header .heading img { display: none !important; }
+
+
+/* 10. DASHBOARD MENU (phones only) --------------------------------
+   Moved here from the main skin. It needs the full-width menu that
+   AO3 gives phones; in the narrow desktop column the buttons
+   collided. */
+/* Menu buttons, on every page that has this menu (yours, other
+   people's, News, collections). The buttons are see-through; the .6
+   sets how solid they are. Hannibal is added further down, on your
+   own menu only. */
+#dashboard a:link, #dashboard a:visited {
+  background: rgba(42, 22, 28, .6) !important;
+}
+#dashboard a:hover, #dashboard a:focus, #dashboard a.current {
+  background: #6f1a28 !important;
+}
+
+/* Your own Dashboard menu: the buttons frame Hannibal. One row above
+   him, three each side of him, and the rest below the desk. Button order
+   is unchanged. The picture is images/dashboard-desk.jpg. Other people's
+   pages and News keep the plain dark panel.
+   Side button width: the 7.9em (smaller leaves him more room). Where
+   the lower buttons start: the 45% (raise it to move them down).
+   Button height: the 30px (keep line-height 2px less).
+   Fainter picture: raise the two .5 values. */
+#dashboard { margin-top: 1.2em !important; }
+#dashboard.own {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: .6em !important;
+  position: relative;
+}
+#dashboard.own:before {
+  background-image: linear-gradient(to bottom, #1f1117, rgba(31, 17, 23, 0) 12%, rgba(31, 17, 23, 0) 86%, #1f1117), linear-gradient(rgba(31, 17, 23, .5), rgba(31, 17, 23, .5)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/dashboard-desk.jpg");
+  background-size: cover;
+  content: "";
+  left: 0;
+  padding-top: 63.5%;
+  position: absolute;
+  right: 0;
+  top: 3.2em;
+}
+#dashboard.own > h4.landmark {
+  position: absolute !important;
+}
+#dashboard.own > ul { display: contents !important; }
+#dashboard.own > ul > li {
+  box-sizing: border-box;
+  display: block !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: .25em !important;
+  position: relative;
+  z-index: 1;
+}
+#dashboard.own > ul > li > a, #dashboard.own > ul > li > span {
+  box-sizing: border-box;
+  display: block !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+#dashboard.own > ul:nth-of-type(2) > li,
+#dashboard.own > ul:nth-of-type(3) > li:first-of-type {
+  width: 50%;
+}
+#dashboard.own > ul:nth-of-type(2) > li > a,
+#dashboard.own > ul:nth-of-type(2) > li > span,
+#dashboard.own > ul:nth-of-type(3) > li:first-of-type > a,
+#dashboard.own > ul:nth-of-type(3) > li:first-of-type > span {
+  font-size: .9em;
+  min-width: 7.9em;
+  padding-left: .4em !important;
+  padding-right: .4em !important;
+}
+#dashboard.own > ul:nth-of-type(2) > li:nth-of-type(even) > a,
+#dashboard.own > ul:nth-of-type(2) > li:nth-of-type(even) > span,
+#dashboard.own > ul:nth-of-type(3) > li:first-of-type > a,
+#dashboard.own > ul:nth-of-type(3) > li:first-of-type > span {
+  margin-left: auto !important;
+}
+/* Every button the same height, on one line. */
+#dashboard.own > ul > li > a, #dashboard.own > ul > li > span {
+  border-style: solid !important;
+  border-width: 1px !important;
+  height: 30px !important;
+  line-height: 28px !important;
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+  white-space: nowrap !important;
+}
+/* Top row runs edge to edge, so Dashboard lines up with Works. */
+#dashboard.own > ul:nth-of-type(1) {
+  display: flex !important;
+  float: none !important;
+  justify-content: space-between;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+/* Side buttons stretch to fit big counts. */
+#dashboard.own > ul:nth-of-type(2) > li,
+#dashboard.own > ul:nth-of-type(3) > li:first-of-type {
+  display: flex !important;
+  min-width: 8.5em;
+}
+/* Profile and Skins a little longer (the 76px). */
+#dashboard.own > ul:nth-of-type(1) > li:nth-of-type(2),
+#dashboard.own > ul:nth-of-type(1) > li:last-of-type {
+  flex: 0 1 76px;
+}
+#dashboard.own > ul:nth-of-type(1) { flex-wrap: nowrap; }
+#dashboard.own > ul:nth-of-type(1):has(li.pseud) { flex-wrap: wrap; }
+/* Holds open the room for the picture. */
+#dashboard.own:after {
+  content: "";
+  margin-top: -114px;
+  order: 1;
+  padding-top: 45%;
+  width: 100%;
+}
+#dashboard.own > ul:nth-of-type(3) > li + li,
+#dashboard.own > ul:nth-of-type(4) > li {
+  order: 2;
+}
+
+
+/* 11. HOME PAGE: undo the wide-screen alignment -------------------
+   Section 13 of the main skin lines up two columns. Phones have one
+   column, so these restore the spacing they had before. */
+.splash > div.favorite + div.news > h3.heading {
+  margin-top: .5em !important;
+}
+.splash > div.readings + div.social.module {
+  margin-top: 0 !important;
+}

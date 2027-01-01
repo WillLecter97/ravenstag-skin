@@ -1,0 +1,2949 @@
+/* ==================================================================
+   RAVENSTAG
+   A dark, dressed-for-dinner skin for the Archive of Our Own.
+   Hannibal edition: wine-black, brass, bone, and a little blood.
+
+   INSTALL (two skins: this one, plus the phone header add-on)
+   Preferences > Skins > Create Site Skin. Paste everything into the
+   CSS box. Under Advanced, make sure "Default" is listed as a parent
+   skin (without it the site loses its layout). Submit. Do NOT press
+   Use yet: next set up the add-on skin "Ravenstag Mobile" (see
+   ravenstag-mobile-header.css) and press Use on that one. It has this
+   skin as its parent, so you get both. Without the add-on, phones
+   would get the wide desktop banner.
+
+   PALETTE
+   ground  #12080b  page              garnet  #6f1a28  deep accents
+   cellar  #1a0e12  cards, panels     claret  #a8283b  hover edges
+   smoke   #2a161c  buttons           brass   #c6a769  links, labels
+   line    #35222a  hairlines         bone    #e6dac6  headings
+   ash     #d0c5b3  body text         fern    #8aa392  fandoms, notices
+   amber   #e08a3c  warnings (kept apart from the red ship pills)
+   dim brass #8e7b52  the small italic show labels (section 7b)
+
+   TYPE
+   A Didone (Didot, Bodoni) for page headings and the title page of a
+   work. Titles in work listings use the sturdier old-style serif so
+   they stay readable on dark. The site name
+   in the masthead is engraved-style caps (Trajan or Cinzel, falling
+   back to Palatino). An old-style serif for everything else. Labels
+   are italic, never shouted. AO3 skins generally cannot load web
+   fonts, so these only show on devices that have them (Apple devices
+   do); elsewhere you get Georgia or the default serif.
+
+   MAINTENANCE NOTES
+   - About 630 declarations use !important. That is deliberate: AO3's
+     own header, search and footer rules (checked against AO3
+     v1.20.0.1) are more specific than a plain override, so without
+     !important they win and the styling is lost. Only remove one if
+     you then check it in Preview.
+   - Section 9 is the desktop header (a picture banner). The
+     phone header lives in the separate add-on skin
+     "Ravenstag Mobile" (ravenstag-mobile-header.css). If you change a
+     header property here, check that the add-on still resets it,
+     because the add-on overrides this section on phones.
+   - The footer stag needs clear: both, and a top padding about 1.3em
+     taller than the picture. Change the picture height and the
+     padding together.
+   - Section 8 folds similar selectors together with :is(), so each
+     rule is written once instead of once per variant. Each fold keeps
+     the specificity of the long form it replaced. If a pop-up, the
+     bookmark form or Edit My Profile ever loses its styling, check
+     there first.
+   - To find out what a rule affects, comment out one section at a
+     time and look at Preview.
+   ================================================================== */
+
+
+/* 1. FOUNDATION ---------------------------------------------------- */
+
+html { background: #12080b; }
+
+body {
+  background: #12080b;
+  color: #d0c5b3;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+#outer, #inner, #main {
+  background: transparent !important;
+  color: #d0c5b3;
+}
+
+h1, h2, h3, h4, h5, h6, .heading { color: #e6dac6; }
+
+h1, h2, #header .heading, #workskin .preface .title {
+  font-family: Didot, "Bodoni MT", "Bodoni 72", "Playfair Display", "Hoefler Text", Baskerville, Georgia, serif;
+  font-weight: normal;
+  letter-spacing: .02em;
+}
+
+/* Page titles ("Search Results", "Recent Works", "Fandoms", "Support and
+   Feedback" and so on): the same script as the name in the phone
+   header. ":not(.title)" leaves a fic's own title alone.
+   Size: the 2.1em. */
+#main h2.heading:not(.title) {
+  font-family: "Snell Roundhand", "Savoye LET", "Apple Chancery", "Edwardian Script ITC", "Monotype Corsiva", "Lucida Calligraphy", cursive !important;
+  font-size: 2.1em !important;
+  letter-spacing: 0 !important;
+  line-height: 1.2 !important;
+}
+
+::selection { background: #6f1a28; color: #fff3d6; }
+
+a:link { color: #c6a769; }
+a:visited { color: #8b7d66; }
+a:hover, a:focus, a:active { color: #f3e5c3; text-decoration: underline; }
+/* AO3 turns a visited link near-black while you touch or hover it, and
+   its rule outranks the line above. This one matches it, so touched
+   links turn cream. To change the color, edit the hex. */
+a:link:hover, a:visited:hover, a:link:focus, a:visited:focus,
+a:link:active, a:visited:active {
+  color: #f3e5c3;
+}
+
+/* Scene breaks inside stories: a short claret rule. */
+hr {
+  background: #a8283b;
+  border: 0;
+  height: 1px;
+  margin: 2em auto;
+  width: 5em;
+}
+
+.userstuff p { line-height: 1.7; }
+
+
+/* 2. MASTHEAD AND NAVIGATION --------------------------------------- */
+
+#header {
+  background: #12080b !important;
+  border-bottom: 1px solid #6b5530 !important;
+  margin: 0 auto !important;
+  max-width: 44em;
+  padding: 0 !important;
+  position: relative;
+}
+
+#header .heading a:link, #header .heading a:visited {
+  color: #c22b3d !important;
+}
+#header .heading a:hover {
+  color: #e0485c !important;
+  text-decoration: none;
+}
+#header .heading sup { display: none !important; }
+
+#header .navigation > li > a:link,
+#header .navigation > li > a:visited,
+#header .navigation > li > button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #f3e5c3 !important;
+  letter-spacing: .03em;
+  text-shadow: none !important;
+}
+#header .navigation > li > a:hover,
+#header .navigation > li > a:focus,
+#header .navigation > li:hover > a,
+#header .navigation > li.open > a {
+  background: rgba(111, 26, 40, .6) !important;
+  border-color: #c6a769 !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+/* Greeting: a slim strip across the top of the art. */
+#header #greeting, #header #login {
+  background: rgba(18, 8, 11, .72) !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: .1em .6em !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  z-index: 5;
+}
+#greeting:after, #login:after {
+  clear: both;
+  content: "";
+  display: block;
+}
+#header #greeting ul.navigation, #header #login ul.navigation {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#header #greeting .navigation > li > a, #header #login .navigation > li > a {
+  padding-bottom: .1em !important;
+  padding-top: .1em !important;
+}
+/* The greeting avatar. AO3 leaves a little room under the picture,
+   which pushed it above center, so the picture is made a block. The
+   space between it and "Hi" is the .3em. "body" is there so this wins
+   over the phone add-on. */
+#header #greeting p.icon img.icon { display: block; }
+body #header #greeting p.icon { margin-right: .3em !important; }
+
+#header img.icon {
+  background: #725b32 !important;
+  border: 1px solid #6b5530 !important;
+  border-radius: 3px;
+}
+/* AO3's default icon is a white square; same brass recolor as the
+   comment avatars (see section 6). */
+#header img[src*="iconsets/default"],
+#header img[src*="icon_user"] {
+  filter: invert(1) contrast(.4) sepia(1) saturate(2);
+}
+
+/* Menu band: dark wine with a brass hairline, so the art stays the
+   loudest thing. To recolor it, swap the three hex values (dark,
+   light, dark). */
+#header ul.primary {
+  background: linear-gradient(100deg, #260e15, #3f1621 50%, #260e15) !important;
+  border: 0 !important;
+  border-top: 1px solid #6b5530 !important;
+  align-items: center;
+  clear: both;
+  display: flex !important;
+  flex-wrap: wrap;
+  float: none !important;
+  margin: 0 !important;
+  padding: .15em 0 !important;
+  text-align: left !important;
+  width: auto !important;
+}
+/* Fandoms / Browse / Search / About sit on the left and the search box
+   and button on the right. The band is a flex row, so the links are
+   centered top to bottom against the taller search box. The phone
+   add-on turns this off and uses two rows. */
+#header ul.primary > li.search {
+  margin-left: auto !important;
+}
+#header ul.primary:after {
+  clear: both;
+  content: "";
+  display: block;
+}
+/* The box and button are centered on each other, so they line up
+   whatever font the device uses. */
+#header .search p {
+  align-items: center;
+  display: flex !important;
+  justify-content: flex-end;
+}
+#header .search span.submit, #header .search .actions {
+  display: flex !important;
+  float: none !important;
+  /* AO3 pads this wrapper more on top (.429em) than below (.25em),
+     which pushed the button 1px down. The two are made equal, with the
+     same total, so the band keeps its height. */
+  padding-bottom: .34em !important;
+  padding-top: .34em !important;
+}
+
+/* A short search box and button, on phones and desktop. To change the
+   height, edit the two 1.5em values. Keep the font at 16px so iPhone Safari does not zoom
+   in when you tap the box. */
+#header .search input.text, #header #site_search {
+  border-radius: 1em !important;
+  box-sizing: border-box !important;
+  display: inline-block !important;
+  float: none !important;
+  font-size: 16px !important;
+  height: 1.5em !important;
+  margin: 0 !important;
+  padding: 0 .9em !important;
+  vertical-align: middle !important;
+  width: 11.5em !important;
+}
+#header .search input.button, #header .search input[type="submit"] {
+  box-sizing: border-box !important;
+  float: none !important;
+  font-size: 16px !important;
+  height: 1.5em !important;
+  margin: 0 0 0 .65em !important;
+  padding: 0 1em !important;
+  vertical-align: middle !important;
+}
+/* Take out the extra space AO3 adds above and below the box. */
+#header ul.primary > li.search form {
+  padding: .15em 0 !important;
+}
+#header ul.primary > li.search fieldset,
+#header ul.primary > li.search p {
+  margin-bottom: 0 !important;
+  margin-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* box-sizing keeps the border inside the menu's width. Without it a
+   full-width menu is 2px too wide and the right gold line falls off
+   the screen. */
+#header ul.menu, .dropdown .menu {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .6) !important;
+  color: #d0c5b3 !important;
+}
+#header ul.menu li, .dropdown .menu li { background: transparent !important; }
+#header ul.menu li a:link, #header ul.menu li a:visited,
+.dropdown .menu li a:link, .dropdown .menu li a:visited {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #dccfae !important;
+}
+#header ul.menu li a:hover, #header ul.menu li a:focus,
+.dropdown .menu li a:hover, .dropdown .menu li a:focus {
+  background: #2e1219 !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+#footer {
+  background: transparent !important;
+  border-top: 1px solid #6b5530 !important;
+  color: #8e8276 !important;
+  position: relative;
+}
+/* The stag figure sits above the sign-off. To swap the picture,
+   change the link below. To resize the figure, change the 10em
+   (picture height) and keep the top padding about 1.3em larger than
+   it.
+   clear: both drops the stag below the footer columns, so it no
+   longer sits behind the link text. */
+#footer:after {
+  clear: both;
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/footer-stag.png");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: auto 10em;
+  content: "Bon appétit.";
+  display: block;
+  padding: 11.3em 0 1.5em;
+  color: #8e8276;
+  font-style: italic;
+  text-align: center;
+}
+#footer a:link, #footer a:visited {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #8e8276 !important;
+}
+#footer a:hover, #footer a:focus {
+  background: transparent !important;
+  color: #f3e5c3 !important;
+}
+
+
+/* 3. BUTTONS AND FIELDS -------------------------------------------- */
+
+.actions a:link, .actions a:visited, a.action:link, a.action:visited,
+button, .actions button,
+input[type="submit"], input[type="reset"], input[type="button"] {
+  background: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  border-radius: 2px;
+  box-shadow: none !important;
+  color: #dccfae !important;
+  font-family: inherit;
+  text-shadow: none !important;
+}
+
+.actions a:hover, .actions a:focus, a.action:hover, a.action:focus,
+button:hover, button:focus,
+input[type="submit"]:hover, input[type="submit"]:focus,
+input[type="reset"]:hover, input[type="button"]:hover {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+/* The small up-arrow button beside the letter headings on the fandom
+   pages is a link inside span.action (singular), which the rules above
+   do not reach. AO3 puts a white frame on the span AND styles the link,
+   so it looked like a button inside a button. The span goes bare and
+   the link gets the dark button look. */
+span.action, li.action, div.action, p.action {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.action a:link, .action a:visited {
+  background: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  border-radius: 2px;
+  box-shadow: none !important;
+  color: #dccfae !important;
+  display: inline-block;
+  padding: .05em .55em;
+  text-decoration: none;
+  text-shadow: none !important;
+}
+.action a:hover, .action a:focus {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+  text-decoration: none;
+}
+
+/* The tab you are on. Some are links (a.current), but AO3 also marks
+   the current tab as a plain span.current (the Dashboard tabs, and the
+   filters on My Subscriptions) and paints those light grey with a white
+   edge and an inner shadow. Every kind gets the claret look here. */
+.actions a.current, .actions li.current > a, .actions .current a, .pagination .current,
+.actions span.current, .navigation span.current {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  box-shadow: none !important;
+  color: #fff3d6 !important;
+}
+
+input, textarea, select {
+  background: #0c0508 !important;
+  border: 1px solid #4a2d36 !important;
+  border-radius: 2px;
+  color: #e6dac6 !important;
+  font-family: inherit;
+}
+input[type="checkbox"], input[type="radio"] {
+  background: transparent !important;
+  border: 0 !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #c6a769 !important;
+  outline: 1px solid #c6a769;
+}
+option { background: #1a0e12; color: #e6dac6; }
+
+fieldset {
+  background: transparent !important;
+  border: 1px solid #35222a !important;
+}
+legend { color: #c6a769; font-style: italic; }
+/* The tab on each fieldset (About, CSS, Conditions...). AO3 paints it a
+   white box with a shadow. Here it is a dark plate with a brass edge.
+   Hidden screen-reader legends (.landmark) are left alone. */
+legend:not(.landmark) {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+}
+
+/* The search box in the header sits bare, with no frame. */
+#header fieldset, #header .search fieldset {
+  border: 0 !important;
+}
+
+
+/* 4. BLURBS AND TAGS ----------------------------------------------- */
+
+li.blurb {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+  color: #d0c5b3;
+}
+
+/* Titles in listings. The old thin Didone and the dark red link color
+   were hard to read, so: the body serif, bold, in cream. Authors and
+   gift names are brass and regular weight. Read titles dim a little.
+   To change a color, edit the hex values below. */
+li.blurb h4.heading {
+  color: #a89d8a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.2em;
+  font-weight: normal;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+/* Every link in the heading (author, gift): brass. */
+li.blurb h4.heading a:link {
+  border-bottom-color: #6b5530;
+  color: #c6a769;
+  font-weight: normal;
+}
+li.blurb h4.heading a:visited {
+  border-bottom-color: #6b5530;
+  color: #9d8d6a;
+  font-weight: normal;
+}
+/* The first link is the work's title: cream and bold. */
+li.blurb h4.heading a:first-child:link {
+  color: #f3e5c3;
+  font-weight: bold;
+}
+li.blurb h4.heading a:first-child:visited {
+  color: #b8aa8f;
+  font-weight: bold;
+}
+li.blurb h4.heading a:link:hover, li.blurb h4.heading a:visited:hover {
+  border-bottom-color: #c6a769;
+  color: #fff3d6;
+}
+
+/* History page: the "Last visited" line under each work. AO3 gives it a
+   light grey box, which glared on dark. This is a faint brass tint
+   instead. */
+li.blurb.reading h4.viewed {
+  background: rgba(198, 167, 105, .07);
+  color: #a89d8a;
+  font-size: 1em;
+  font-style: italic;
+  line-height: 1.4;
+  padding: .45em .8em;
+}
+li.blurb h5.fandoms { font-style: italic; font-weight: normal; }
+li.blurb .datetime { color: #8e8276; font-style: italic; }
+
+dl.stats dt { color: #8e8276; }
+dl.stats dd { color: #d0c5b3; }
+
+/* Tags are colored by role: warnings, ships, people, everything else. */
+.fandoms a, dd.fandom a { color: #8aa392; }
+.tags .warnings a, dd.warning a { color: #e08a3c; }
+.tags .relationships a, dd.relationship a { color: #c6a769; }
+
+/* Highlights: AO3 puts a pale box behind ship tags. Here they become
+   quiet claret tints: a faint fill and a hairline edge, so a long list
+   of ships stays calm. To make them louder or quieter, change the .22
+   (fill) and .35 (edge) values; for another color, swap the three
+   numbers in front of them (try 138, 74, 158 for plum). */
+li.relationships a.tag, .tags .relationships a, dd.relationship a,
+.favorite a.tag {
+  background: rgba(168, 40, 59, .22) !important;
+  border: 1px solid rgba(176, 66, 88, .35) !important;
+  border-radius: 4px;
+  color: #e6d3c2 !important;
+  padding: .05em .5em !important;
+  text-decoration: none !important;
+}
+li.relationships a.tag:hover, .tags .relationships a:hover,
+dd.relationship a:hover, .favorite a.tag:hover {
+  background: rgba(168, 40, 59, .45) !important;
+  border-color: rgba(214, 92, 112, .6) !important;
+  color: #fff3d6 !important;
+}
+.favorite a.tag {
+  display: inline-block;
+  margin: .15em 0;
+  padding: .25em .65em !important;
+}
+.tags .characters a, dd.character a { color: #d3c8b6; }
+.tags .freeforms a, dd.freeform a { color: #9d9181; }
+.tags a:hover, .tags a:focus, .fandoms a:hover, .fandoms a:focus,
+dd.tags a:hover, dd.tags a:focus { color: #fff3d6; }
+
+
+/* 5. THE WORK PAGE ------------------------------------------------- */
+
+/* The tag box, framed like a menu card. */
+dl.meta {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+}
+dl.meta dt, dl.meta dd, dl.meta dl {
+  background: transparent !important;
+  border-color: #35222a !important;
+}
+dl.meta dt { color: #c6a769; font-style: italic; }
+dl.meta dd { color: #d0c5b3; }
+
+/* AO3 puts a pale shadow on the box around the tag box, which showed
+   as a halo outside the gilt frame. */
+.wrapper:has(> .meta) { box-shadow: none !important; }
+
+/* Even space above and below the work page buttons. To move the tag
+   box lower or higher, change the 6px. */
+ul.work.navigation.actions { margin-bottom: 6px !important; }
+
+/* Frames. The tag box at the top of a fic, and every fic in a list
+   (searches, tag pages, bookmarks, series, history), get a thin gilt
+   double-line frame with notched corners in place of the plain border.
+   It is one tiny picture, images/frame-simple.png in your GitHub repo
+   (124 x 124), cut into nine pieces by "border-image": the four corners
+   keep their shape and only the straight sides stretch, so the frame
+   fits a box of any height, short or tall.
+     Frame size: the 11px on the border-width line (the frame is drawn
+     exactly as wide as the border). Smaller is finer, larger is bolder;
+     about 9px to 14px looks right. The 56 is the corner size inside the
+     picture and should not change.
+     Room inside: the padding lines keep the text clear of the frame;
+     raise them if the text feels tight to the lines.
+     Without the picture file the boxes fall back to a plain thick
+     border in the old dark color, so upload it before using this. */
+li.work.blurb, li.bookmark.blurb, li.series.blurb, dl.work.meta.group {
+  border-color: #35222a !important;
+  border-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/frame-simple.png") 56 stretch !important;
+  border-style: solid !important;
+  border-width: 11px !important;
+}
+li.work.blurb, li.bookmark.blurb, li.series.blurb {
+  padding: .15em .4em !important;
+}
+dl.work.meta.group {
+  padding: .85em .25em !important;
+}
+
+/* The title page. The antlers are the two halves of one rack, flanking
+   the title. To resize them, change the 3.2em height and 2em width
+   together (and the -1.6em, which is half the height). To move them
+   toward or away from the edges, change the .1em. */
+#workskin .preface h2.title {
+  color: #f0e5d0;
+  font-size: 2em;
+  line-height: 1.15;
+  padding-left: 2.4em;
+  padding-right: 2.4em;
+  position: relative;
+  text-align: center;
+}
+#workskin .preface h2.title:before,
+#workskin .preface h2.title:after {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  height: 3.2em;
+  margin-top: -1.6em;
+  position: absolute;
+  top: 50%;
+  width: 2em;
+}
+#workskin .preface h2.title:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/title-left.png");
+  left: .1em;
+}
+#workskin .preface h2.title:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/title-right.png");
+  right: .1em;
+}
+#workskin .preface .byline {
+  font-style: italic;
+  font-weight: normal;
+  text-align: center;
+}
+
+.summary.module, .notes.module {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+}
+.summary.module > h3.heading, .notes.module > h3.heading {
+  color: #c6a769;
+  font-style: italic;
+  font-weight: normal;
+}
+
+/* Book-like measure (about 75 characters a line) for the story.
+   Delete this rule if you prefer the text full width. */
+#workskin .preface, #chapters {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 38em;
+}
+
+/* Story text size: a little larger than AO3's normal, for long
+   reading. To change it, edit the 1.1em (1em is AO3's normal size).
+   The second line stops a box nested inside the first, which some
+   chapters have, from being scaled twice. */
+#chapters div.userstuff { font-size: 1.1em; }
+#chapters div.userstuff div.userstuff { font-size: 1em; }
+
+/* Quoted text is indented, with no bar down its side. */
+.userstuff blockquote {
+  padding-left: 1em;
+}
+.userstuff pre, .userstuff code {
+  background: #0c0508;
+  border: 1px solid #35222a;
+  color: #dccfae;
+}
+
+
+/* 6. COMMENTS AND NOTICES ------------------------------------------ */
+
+li.comment {
+  background: #1a0e12 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+}
+.thread .thread li.comment { background: #21111a !important; }
+
+/* Comment header strip (name and date) and the avatar plate. AO3 paints
+   the strip light grey and the default icon on a white square, which
+   glared on dark. Now: a wine strip over a brass hairline, a dark brass
+   plate, and a brass glyph. Custom avatars keep their own picture; only AO3's
+   default icon is recolored, by a filter that turns its white square
+   into the same brass as the plate (AO3 does not allow blend modes).
+   If a plate is still white, the default icon's web address is
+   different from the two [src*=...] guesses in the last rule here. */
+li.comment .heading.byline,
+li.comment h4.byline {
+  background: linear-gradient(#4c1b28, #35111b) !important;
+  border: 0 !important;
+  border-bottom: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  color: #e6d6ac !important;
+}
+li.comment .heading.byline a:link,
+li.comment .heading.byline a:visited {
+  color: #fff3d6 !important;
+}
+li.comment .heading.byline a:hover,
+li.comment .heading.byline a:focus {
+  color: #fff !important;
+}
+/* No lines under the names, chapter links, dates or times. */
+li.comment .heading.byline a,
+li.comment .heading.byline abbr {
+  border-bottom: 0 !important;
+  text-decoration: none !important;
+}
+li.comment .heading.byline .datetime,
+li.comment .heading.byline .datetime * {
+  color: #e6d6ac !important;
+  opacity: 1 !important;
+}
+
+li.comment .icon {
+  background: #725b32 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+li.comment .icon a:link, li.comment .icon a:visited {
+  background: transparent !important;
+  border: 0 !important;
+}
+li.comment img.icon, li.comment .icon img {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+li.comment img[src*="iconsets/default"],
+li.comment img[src*="icon_user"] {
+  filter: invert(1) contrast(.4) sepia(1) saturate(2);
+}
+
+.notice, .flash.notice, .flash .notice, #flash .notice {
+  background: #101a15;
+  border: 1px solid #3d5a49;
+  color: #b9d0c0;
+}
+.error, .flash.error, .flash .error, #flash .error, .comment_error {
+  background: #2a0d14;
+  border: 1px solid #7a2433;
+  color: #f0c6cc;
+}
+.caution, .flash.caution, .flash .caution, #flash .caution {
+  background: #261c0d;
+  border: 1px solid #6b5530;
+  color: #e6d2a3;
+}
+
+/* Kudos list picture: images/kudos-chibi.png replaces AO3's red logo.
+   To move it up or down, change the 10px. Size: the 64px. Keep the left padding about 10px larger. */
+#kudos p.kudos {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/kudos-chibi.png") !important;
+  background-position: left 10px !important;
+  background-repeat: no-repeat !important;
+  background-size: 64px auto !important;
+  min-height: 64px !important;
+  padding-left: 74px !important;
+}
+
+/* The buttons under the story (Top, Kudos, Bookmark, Comments):
+   centered, under a line. To move the line lower or higher, change
+   the 13px. Space between the line and the buttons: the 1px. */
+#feedback { padding-top: 13px !important; }
+#feedback > ul.actions {
+  border-top: 2px solid #6b5530 !important;
+  clear: both;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 1px 0 0 !important;
+  text-align: center !important;
+  width: auto !important;
+}
+/* AO3 keeps an empty box here for the kudos message. Its frame showed
+   as a stray line, so it stays hidden until it has words in it. */
+#kudos_message:empty { display: none !important; }
+
+#feedback > ul.actions > li {
+  display: inline-block !important;
+  float: none !important;
+}
+
+/* Kudos message ("You have already left kudos here" and the thank-you).
+   AO3 paints it pale pink with its own rules, which beat the plain
+   colors above, so the skin's pale text landed on pale pink and could
+   not be read. These carry !important so the dark look wins. The base
+   is a neutral dark panel, so it stays readable whatever class AO3
+   gives it; the error and thank-you looks match .error and .notice.
+   Order matters: the error rule comes last so it wins if both apply. */
+#kudos_message {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  color: #e6dac6 !important;
+}
+#kudos_message *,
+.comment_error * {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#kudos_message.notice {
+  background: #101a15 !important;
+  border-color: #3d5a49 !important;
+  color: #b9d0c0 !important;
+}
+#kudos_message.comment_error,
+#kudos_message.kudos_error,
+#kudos_message.error,
+.comment_error {
+  background: #2a0d14 !important;
+  border: 1px solid #7a2433 !important;
+  box-shadow: none !important;
+  color: #f0c6cc !important;
+}
+
+
+/* 7. PANELS AND TABLES --------------------------------------------- */
+
+#dashboard, .listbox, .filters {
+  background: #1f1117 !important;
+  border: 1px solid #35222a !important;
+  box-shadow: none !important;
+}
+/* The Dashboard menu picture (Hannibal at his desk) is for phones
+   only, so it lives in the "Ravenstag Mobile" add-on. On wide screens
+   the menu is a plain dark side column. */
+.listbox .heading {
+  background: transparent !important;
+  border-color: #35222a !important;
+  color: #c6a769 !important;
+  opacity: 1 !important;
+}
+/* Category names on the Fandoms page (Anime & Manga, Books & Literature)
+   are links inside these headings. They read dim and grey, so they get
+   a bright brass, the same whether or not you have visited them. */
+.listbox .heading a:link, .listbox .heading a:visited {
+  border-bottom-color: #8e7b52 !important;
+  color: #e6cf99 !important;
+  opacity: 1 !important;
+}
+.listbox .heading a:hover, .listbox .heading a:focus {
+  color: #fff3d6 !important;
+}
+/* The list inside a listbox: AO3 gives it a white box. This is the big
+   white area on the Fandoms pages (Anime & Manga, Video Games, the A-Z
+   letters) and in the skin form (Media, Parent Skins). Now it sits
+   straight on the dark card. The option boxes in the Media list lose
+   their light gradient the same way. Blurbs and comments are skipped so
+   they keep their own look. */
+.listbox .index, .listbox ul.index, .listbox ol.index, .listbox dl.index {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.listbox .index li:not(.blurb):not(.comment), .listbox .index label {
+  background: transparent !important;
+  border-color: #35222a !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+}
+
+/* The Download menu (and any other small pop-out list under an action
+   button): AO3 gives it a white box. Dark plate, brass edge. */
+ul.expandable.secondary, .actions ul.secondary, li.download ul {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .6) !important;
+}
+ul.expandable.secondary li, .actions ul.secondary li, li.download ul li {
+  background: transparent !important;
+}
+
+table th { background: #2a161c; color: #c6a769; }
+table th, table td { border-color: #35222a; }
+
+
+/* My Subscriptions. Two things were off here. The row of filters was a
+   ragged pile of centered pills, and every subscription sat in a light
+   grey box (AO3's own paint for these rows) with a white gap beside it.
+   Now the filters share an even grid (two across on a phone, one row on
+   a wide screen), "Delete All" is set apart in muted red, and each
+   subscription is one dark card: the title above, the Unsubscribe
+   button below, edge to edge. The filter row is found as the button row
+   that sits just above the subscription list, so the Dashboard tabs at
+   the top of the page are left alone. The Edit Multiple Works page
+   uses the same grid for its Post New / Edit Works / Invitations row.
+   To change how many filters fit across, edit the 9em in the second
+   rule: a smaller number fits more. The space between the buttons is
+   the .25em margin on each one (AO3 does not allow the "gap"
+   property, so the spacing is done with margins; the matching
+   negative margin on the row keeps the edges lined up). */
+ul.navigation.actions:has(~ dl.subscription.index),
+ul.navigation.actions:has(~ form#edit-multiple-works) {
+  display: flex !important;
+  flex-wrap: wrap;
+  float: none !important;
+  list-style: none;
+  margin: .65em -.25em 1.05em !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li,
+ul.navigation.actions:has(~ form#edit-multiple-works) > li {
+  flex: 1 1 9em;
+  float: none !important;
+  margin: .25em !important;
+  padding: 0 !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li > a,
+ul.navigation.actions:has(~ form#edit-multiple-works) > li > a,
+ul.navigation.actions:has(~ dl.subscription.index) > li > span,
+ul.navigation.actions:has(~ form#edit-multiple-works) > li > span {
+  box-sizing: border-box;
+  display: block !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: .5em .6em !important;
+  text-align: center;
+  white-space: normal !important;
+  width: 100% !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:link,
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:visited {
+  background: #2a0d14 !important;
+  border-color: #7a2433 !important;
+  color: #f0c6cc !important;
+}
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:hover,
+ul.navigation.actions:has(~ dl.subscription.index) > li:last-child > a:focus {
+  background: #7a2433 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+dl.subscription.index {
+  margin: 1em 0 !important;
+}
+dl.subscription.index dt {
+  background: #1f1117 !important;
+  border: 1px solid #35222a !important;
+  border-bottom: 0 !important;
+  float: none !important;
+  margin: 1em 0 0 !important;
+  padding: .75em .9em .4em !important;
+  width: auto !important;
+}
+dl.subscription.index dd {
+  background: #1f1117 !important;
+  border: 1px solid #35222a !important;
+  border-top: 0 !important;
+  clear: both !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: .35em .9em .85em !important;
+  width: auto !important;
+}
+dl.subscription.index dd form {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+dl.subscription.index dd input[type="submit"] {
+  box-sizing: border-box;
+  display: block !important;
+  height: auto !important;
+  padding: .5em .8em !important;
+  text-align: center;
+  white-space: normal !important;
+  width: 100% !important;
+}
+
+/* Account forms: Change Username, Change Password, Change Email and
+   Edit Pseud (and any other plain form that is just a list of labels
+   and fields, like Reset Password). AO3 paints that list as a light grey
+   box with a pale frame and an inner shadow. Your pale label text and
+   AO3's own dark body text were both unreadable on it, the labels had
+   white lines under them, and the fields glowed and ran past the edge.
+   Now the list is one dark brass-framed panel in the same palette as
+   Edit My Profile: bone text, italic brass labels over a brass hairline,
+   and dark fields that stay inside the panel.
+   Edit My Profile keeps its own picture version and is left out by
+   name. Pop-ups and the header are left alone. ("[id="main"]" is #main
+   written without the extra weight of an ID, so the pop-up and profile
+   rules still win where they should.) */
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dt:not(.landmark) {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dt:not(.landmark) :is(label, abbr, span, strong) {
+  color: #c6a769 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd,
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd :is(p, span, label, strong, em, li) {
+  color: #d0c5b3 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd p.important {
+  color: #f3e5c3 !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl > dd :is(.footnote, .character_counter, .countdown, [class*="count"]) {
+  color: #a89a7e !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl :is(input[type="text"], input[type="password"], input[type="email"], input[type="search"], textarea, select) {
+  background-color: #0c0508 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+[id="main"] form:not(:has(textarea:is([name*="about_me"], [id*="about_me"]))) > dl :is(input[type="text"], input[type="password"], input[type="email"], input[type="search"], textarea, select):focus {
+  border-color: #c6a769 !important;
+}
+
+/* Follow us: the block near the bottom of the home page (a heading, a
+   short note, and the Bluesky and Tumblr buttons). AO3 gives it a red
+   heading with a white line under it and bright brand-colored buttons,
+   which clash with everything else here. Now it is a framed panel with
+   the praying-skeleton floor mosaic from the show faintly behind it,
+   an engraved-caps heading over a brass rule, and quiet dark buttons
+   that go claret when touched.
+
+   The picture is images/follow-us.jpg in your GitHub repo (add it next
+   to header.png). It is already tinted claret and brass and faded at
+   its edges so it melts into the panel. To make it stronger or fainter,
+   edit the opacity (.3) in the second rule: 0 hides it, 1 is full
+   strength. To use another picture, change the file name in the url.
+   The box-sizing line matters: on a phone AO3 makes this block exactly
+   as wide as the page, and without it the padding and border get added
+   on top, so the panel sticks out on the right and Safari zooms the
+   whole page out to fit it. */
+div.social.module {
+  background: #12080b !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 1.6em 1.2em 1.8em !important;
+  position: relative;
+  text-align: center;
+  z-index: 0;
+}
+div.social.module:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/follow-us.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  bottom: 0;
+  content: "";
+  left: 0;
+  opacity: .3;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: -1;
+}
+/* A thin inner frame, like the border bands of the mosaic. */
+div.social.module:after {
+  border: 1px solid #4a3a24;
+  bottom: .45em;
+  content: "";
+  left: .45em;
+  position: absolute;
+  right: .45em;
+  top: .45em;
+  z-index: -1;
+}
+div.social.module > h3.heading {
+  border: 0 !important;
+  color: #f0e5d0 !important;
+  font-size: 1.15em !important;
+  font-weight: normal !important;
+  letter-spacing: .14em;
+  margin: 0 0 .6em !important;
+  padding: 0 !important;
+  text-align: center !important;
+  text-transform: uppercase;
+}
+div.social.module > h3.heading:after {
+  background: #c6a769;
+  content: "";
+  display: block;
+  height: 1px;
+  margin: .6em auto 0;
+  width: 3.5em;
+}
+div.social.module > p.note {
+  color: #d0c5b3 !important;
+  margin: 0 auto 1.2em !important;
+  max-width: 32em;
+}
+div.social.module > ul {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+div.social.module > ul > li {
+  display: block !important;
+  margin: .6em auto 0 !important;
+  max-width: 22em;
+}
+div.social.module a.resp-sharing-button__link {
+  border: 0 !important;
+  display: block !important;
+}
+div.social.module .resp-sharing-button {
+  background-color: rgba(18, 8, 11, .78) !important;
+  border: 1px solid #6b5530 !important;
+  border-radius: 3px !important;
+  color: #f0e5d0 !important;
+  padding: .7em 1em !important;
+  text-align: center;
+}
+div.social.module a.resp-sharing-button__link:hover .resp-sharing-button,
+div.social.module a.resp-sharing-button__link:focus .resp-sharing-button {
+  background-color: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+div.social.module .resp-sharing-button__icon--solid {
+  fill: #c6a769 !important;
+}
+
+/* Dashboard and Profile header: the avatar, the name and the button row
+   (Post New, Edit Works, Subscribe, Invitations). AO3 pins the avatar
+   to the top-left corner on its own and leaves the buttons to fall
+   wherever they land, so on a phone the first button sat on top of the
+   avatar and the generic icon showed as a bright white square. Now they
+   share one tidy row: the avatar first in a brass frame, the name beside
+   it over a brass rule, and the buttons in an even grid underneath, two
+   across on a phone and all in a row on a wide screen.
+   The generic icon is a grey figure on white, so it is inverted to a
+   light figure on dark (the invert(1) in the image rule; delete that
+   line to get it back as it was). To change how many buttons fit
+   across, edit the 8em in the button rule: smaller fits more. */
+.user.home > .primary.header.module {
+  align-items: flex-end;
+  display: flex !important;
+  flex-wrap: wrap;
+  margin: .5em 0 1em !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+.user.home > .primary.header.module > p.icon {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box;
+  float: none !important;
+  height: 6.4em !important;
+  margin: 0 1em .6em 0 !important;
+  order: 1;
+  padding: 4px !important;
+  position: static !important;
+  width: 6.4em !important;
+}
+.user.home > .primary.header.module > p.icon a {
+  border: 0 !important;
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+.user.home > .primary.header.module > p.icon img.icon {
+  display: block;
+  height: 100% !important;
+  position: static !important;
+  width: 100% !important;
+}
+.user.home > .primary.header.module > p.icon img.icon[src*="icon_user"] {
+  filter: invert(1);
+  opacity: .85;
+}
+.user.home > .primary.header.module > h2.heading {
+  border-bottom: 1px solid #6b5530 !important;
+  flex: 1 1 8em;
+  margin: 0 0 .6em !important;
+  min-width: 0;
+  order: 2;
+  padding: 0 0 .25em !important;
+  text-align: left !important;
+  word-break: break-word;
+}
+.user.home > .primary.header.module > ul.navigation.actions {
+  display: flex !important;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  float: none !important;
+  list-style: none;
+  margin: 0 !important;
+  order: 3;
+  padding: 0 !important;
+  width: auto !important;
+}
+.user.home > .primary.header.module > ul.navigation.actions > li {
+  flex: 1 1 8em;
+  float: none !important;
+  margin: .25em !important;
+  padding: 0 !important;
+}
+.user.home > .primary.header.module > ul.navigation.actions > li > a,
+.user.home > .primary.header.module > ul.navigation.actions > li > span,
+.user.home > .primary.header.module > ul.navigation.actions > li input[type="submit"] {
+  box-sizing: border-box;
+  display: block !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: .5em .6em !important;
+  text-align: center;
+  white-space: normal !important;
+  width: 100% !important;
+}
+.user.home > .primary.header.module > ul.navigation.actions > li form {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Edit Multiple Works. AO3 stacks three fieldsets inside each other here,
+   and each one gets a frame and an inner glow, so the page was a pile
+   of heavy boxes with the three action buttons stranded in the corner
+   of each. Now there is one flat column: All / None at the top, then
+   the Edit / Orphan / Delete bar, then one clean card per fandom with
+   its works as rows, then the bar again. Delete is set apart in muted
+   red, Edit is the claret one. The checkboxes are dark squares that fill
+   claret with a tick when chosen, in place of the bright white native
+   ones. */
+#edit-multiple-works > fieldset {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#edit-multiple-works legend {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#edit-multiple-works > fieldset > ul.actions {
+  float: none !important;
+  margin: .6em 0 !important;
+  text-align: left !important;
+}
+#edit-multiple-works > fieldset > fieldset {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: .6em 0 !important;
+  padding: 0 !important;
+}
+#edit-multiple-works > fieldset > fieldset > p.submit {
+  display: flex;
+  margin: 0 -.25em !important;
+  padding: 0 !important;
+}
+#edit-multiple-works > fieldset > fieldset > p.submit > input[type="submit"] {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  margin: 0 .25em !important;
+  min-width: 0;
+  padding: .55em .4em !important;
+  width: auto !important;
+}
+#edit-multiple-works > fieldset > fieldset > p.submit > input[value="Edit"] {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+#edit-multiple-works > fieldset > fieldset > p.submit > input[value="Delete"] {
+  background: #2a0d14 !important;
+  border-color: #7a2433 !important;
+  color: #f0c6cc !important;
+}
+#edit-multiple-works > fieldset > fieldset > p.submit > input[value="Edit"]:hover,
+#edit-multiple-works > fieldset > fieldset > p.submit > input[value="Edit"]:focus {
+  background: #8a2233 !important;
+}
+#edit-multiple-works > fieldset > fieldset > p.submit > input[value="Delete"]:hover,
+#edit-multiple-works > fieldset > fieldset > p.submit > input[value="Delete"]:focus {
+  background: #7a2433 !important;
+  color: #fff3d6 !important;
+}
+#edit-multiple-works ul.index {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#edit-multiple-works fieldset.fandom.listbox {
+  margin: .8em 0 !important;
+  padding: .8em 1em !important;
+}
+#edit-multiple-works fieldset.fandom > h5.heading {
+  align-items: center;
+  border-bottom: 1px solid #6b5530 !important;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 .3em !important;
+  padding: 0 0 .5em !important;
+}
+#edit-multiple-works fieldset.fandom > h5.heading > ul.actions {
+  flex: 0 0 auto;
+  float: none !important;
+  margin: 0 0 0 .8em !important;
+}
+#edit-multiple-works ul.index.concise > li {
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid #35222a !important;
+  display: flex;
+  margin: 0 !important;
+  padding: .6em 0 !important;
+}
+#edit-multiple-works ul.index.concise > li:first-child {
+  border-top: 0 !important;
+}
+#edit-multiple-works ul.index.concise > li > a {
+  min-width: 0;
+  word-break: break-word;
+}
+#edit-multiple-works label.action {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 .8em 0 0 !important;
+  padding: 0 !important;
+}
+#edit-multiple-works input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #0c0508 !important;
+  border: 1px solid #6b5530 !important;
+  border-radius: 3px;
+  box-sizing: border-box;
+  display: block;
+  height: 1.5em;
+  margin: 0;
+  width: 1.5em;
+}
+#edit-multiple-works input[type="checkbox"]:checked {
+  background: #6f1a28 !important;
+  border-color: #c6a769 !important;
+}
+#edit-multiple-works input[type="checkbox"]:checked:after {
+  color: #fff3d6;
+  content: "\2713";
+  display: block;
+  font-size: 1.05em;
+  line-height: 1.35em;
+  text-align: center;
+}
+
+/* The skin's own page (Skins, then your skin) shows your CSS as code, and
+   AO3 only lets that code wrap at spaces. One selector in the Edit My
+   Profile rule is a single 79-letter run of :not() pieces with no space
+   in it, so the code box came out wider than a phone and Safari zoomed
+   the whole page out to fit it, leaving a black strip down the right
+   side. Now the code wraps inside its box (and scrolls sideways if
+   anything still will not fit), and the page keeps its normal size. */
+div.css.module pre {
+  overflow-x: auto;
+  word-break: break-word;
+}
+
+/* Create and Edit Skin form. AO3 lets the title, description and CSS
+   boxes be full width and then adds padding and a border on top, so
+   they ran off the right side and the CSS box sat off center.
+   box-sizing keeps them inside, and every row is the same width with
+   the same space on both sides. The white glow, white underlines and
+   unreadable red and near-black text are replaced too. */
+#main form.skin fieldset {
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-width: 0 !important;
+  padding-left: .8em !important;
+  padding-right: .8em !important;
+}
+#main form.skin dl, #main form.skin p:not(.submit) {
+  box-shadow: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#main form.skin dt:not(.landmark), #main form.skin dd:not(.listbox) {
+  box-sizing: border-box !important;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+}
+#main form.skin dt:not(.landmark) {
+  border-bottom: 1px solid #6b5530 !important;
+}
+#main form.skin dt, #main form.skin dt label {
+  color: #c6a769 !important;
+  font-style: italic;
+}
+#main form.skin dd { color: #d0c5b3 !important; }
+#main form.skin .character_counter { color: #a89a7e !important; }
+#main form.skin input[type="text"],
+#main form.skin select,
+#main form.skin textarea {
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* Only the dropdowns and the big boxes are forced to block. Text
+   inputs are left alone: AO3 hides one behind the Parent Skins name
+   box, and forcing it to show gave two boxes there. */
+#main form.skin select,
+#main form.skin textarea {
+  display: block !important;
+}
+
+/* The "Parent #" box is a short number box on the same line as its
+   label, as on original AO3. Width: the 4em. */
+#main form.skin input.number {
+  display: inline-block !important;
+  width: 4em !important;
+}
+
+/* A skin's own page: the picture, title and three buttons. AO3 pins the
+   picture to the top-left corner, so the buttons landed on top of it.
+   Now the picture and title share a row and the buttons sit under them.
+   The white picture gets the same brass recolor as default avatars
+   (delete the "filter" line to undo that). */
+.skins.home > .primary.header.module:has(> dl.stats) {
+  align-items: center;
+  display: flex !important;
+  flex-wrap: wrap;
+  min-height: 0 !important;
+}
+.skins.home > .primary.header.module:has(> dl.stats) > p.icon {
+  border: 1px solid #6b5530 !important;
+  filter: invert(1) contrast(.4) sepia(1) saturate(2);
+  float: none !important;
+  flex: 0 0 100px;
+  height: 100px;
+  margin: 0 1em 0 0 !important;
+  order: 1;
+  position: static !important;
+}
+.skins.home > .primary.header.module:has(> dl.stats) > h2.heading {
+  flex: 1 1 8em;
+  margin: 0 !important;
+  min-width: 0;
+  order: 2;
+  word-break: break-word;
+}
+.skins.home > .primary.header.module:has(> dl.stats) > ul.actions {
+  clear: both;
+  float: none !important;
+  margin: .8em 0 0 !important;
+  order: 3;
+  text-align: center !important;
+  width: 100% !important;
+}
+.skins.home > .primary.header.module:has(> dl.stats) > blockquote {
+  order: 4;
+  width: 100%;
+}
+.skins.home > .primary.header.module:has(> dl.stats) > dl.stats {
+  float: none !important;
+  order: 5;
+  width: 100%;
+}
+
+
+/* Index lists (the Work Languages page). AO3 puts a light grey box
+   behind each "works" count. Now it is see-through, with a hairline
+   between languages. */
+dl.index dd {
+  background: transparent !important;
+}
+dl.language.index dd {
+  border-bottom: 1px solid #35222a;
+}
+
+
+/* 7b. SMALL REFERENCES TO THE SHOW ---------------------------------
+   Quiet nods to Hannibal. CSS can only add text beside what AO3
+   already prints, so these are small labels, not replacements.
+   Episode titles are the courses of the season.
+
+   Clock: Will's clock drawing, faint, in two places. The link is in
+   two spots below. To make it fainter or stronger, change opacity. */
+
+/* History page: the clock sits at the right edge of "Last visited". */
+li.blurb.reading h4.viewed {
+  box-sizing: border-box;
+  min-height: 3.2em;
+  padding-right: 3.6em;
+  position: relative;
+}
+li.blurb.reading h4.viewed:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/clock.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  height: 2.6em;
+  margin-top: -1.3em;
+  opacity: .3;
+  position: absolute;
+  right: .8em;
+  top: 50%;
+  width: 2.08em;
+}
+
+/* Home page, "Is it later already?": the clock sits just before the
+   title. Size: the 1.7em height and 1.36em width, changed together.
+   Space before the words: the .35em. Fainter: lower the opacity. */
+.splash div.readings > h3.heading span.title:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/clock.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  display: inline-block;
+  height: 1.7em;
+  margin-right: .35em;
+  opacity: .8;
+  vertical-align: middle;
+  width: 1.36em;
+}
+
+/* Shared look of every small label: faint brass italic. */
+#workskin .notes.module:before,
+#comments_placeholder:before,
+#footer ul.navigation > li.module > h4.heading:after,
+#main[class*="search"] ul.navigation.actions + p:after {
+  color: #8e7b52;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: .06em;
+  text-transform: none;
+}
+
+/* Notes: the first course and the last. Only two notes in a whole fic
+   get a label, so it reads like a menu and not a stamp.
+
+   - The opening course ("Antipasto" or one of its alternates) goes
+     above the first note a reader meets in the first chapter: the
+     work's own notes if it has any, otherwise chapter 1's notes.
+   - The dessert course ("Dolce" or one of its alternates) goes above
+     the first end note in the last chapter: that chapter's end notes,
+     or the work's end notes if the chapter has none.
+   A one-shot gets both. Every other note gets neither. This holds in
+   Entire Work view and in Chapter by Chapter view: AO3 leaves out the
+   "Next Chapter" link on the last chapter, and the skin reads that.
+
+   Which name shows: CSS cannot pick at random and AO3 skins cannot run
+   scripts, so the name comes from the last two digits of the fic's own
+   number (its work ID). A fic keeps the same course every time you open
+   it, and different fics get different ones. If the number cannot be
+   found on the page, you get Antipasto and Dolce.
+   Opening names: Ap\00e9ritif, Amuse-Bouche, Entr\00e9e, Sakizuke,
+   Antipasto, Aperitivo. Dessert names: Sorbet, Savoureux, Mizumono,
+   Dolce. To rename one, edit the word between the \2014 pieces in its
+   rule below. To drop the dashes, delete the \2014 pieces.
+
+   Each label sits centered in the gap above its notes box (a labeled
+   box gets a wider gap to hold it). To change the gap, edit the 3.4em;
+   to move the label up or down inside it, edit the 1.35em. Notes with
+   no label keep AO3's normal spacing. */
+
+#workskin > .preface.group > .notes.module:not(.end),
+#workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end),
+#main:not(:has(ul.work.navigation li.chapter.next)) #chapters > .chapter:last-child .end.notes.module,
+#main:not(:has(ul.work.navigation li.chapter.next)) #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module {
+  margin-top: 3.4em !important;
+  position: relative;
+}
+
+#workskin > .preface.group > .notes.module:not(.end):before,
+#workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end):before,
+#main:not(:has(ul.work.navigation li.chapter.next)) #chapters > .chapter:last-child .end.notes.module:before,
+#main:not(:has(ul.work.navigation li.chapter.next)) #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module:before {
+  bottom: 100%;
+  display: block;
+  font-size: .85em;
+  left: 0;
+  line-height: 1.2;
+  margin-bottom: 1.35em;
+  position: absolute;
+  right: 0;
+  text-align: center;
+}
+
+#workskin > .preface.group > .notes.module:not(.end):before,
+#workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end):before { content: "\2014  Antipasto  \2014"; }
+
+#main:not(:has(ul.work.navigation li.chapter.next)) #chapters > .chapter:last-child .end.notes.module:before,
+#main:not(:has(ul.work.navigation li.chapter.next)) #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module:before { content: "\2014  Dolce  \2014"; }
+
+/* Opening-course names, chosen by the fic's last two digits. */
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="00"], [value$="06"], [value$="12"], [value$="18"],
+      [value$="24"], [value$="30"], [value$="36"], [value$="42"],
+      [value$="48"], [value$="54"], [value$="60"], [value$="66"],
+      [value$="72"], [value$="78"], [value$="84"], [value$="90"],
+      [value$="96"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Ap\0000e9ritif  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="01"], [value$="07"], [value$="13"], [value$="19"],
+      [value$="25"], [value$="31"], [value$="37"], [value$="43"],
+      [value$="49"], [value$="55"], [value$="61"], [value$="67"],
+      [value$="73"], [value$="79"], [value$="85"], [value$="91"],
+      [value$="97"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Amuse-Bouche  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="02"], [value$="08"], [value$="14"], [value$="20"],
+      [value$="26"], [value$="32"], [value$="38"], [value$="44"],
+      [value$="50"], [value$="56"], [value$="62"], [value$="68"],
+      [value$="74"], [value$="80"], [value$="86"], [value$="92"],
+      [value$="98"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Entr\0000e9e  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="03"], [value$="09"], [value$="15"], [value$="21"],
+      [value$="27"], [value$="33"], [value$="39"], [value$="45"],
+      [value$="51"], [value$="57"], [value$="63"], [value$="69"],
+      [value$="75"], [value$="81"], [value$="87"], [value$="93"],
+      [value$="99"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Sakizuke  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="04"], [value$="10"], [value$="16"], [value$="22"],
+      [value$="28"], [value$="34"], [value$="40"], [value$="46"],
+      [value$="52"], [value$="58"], [value$="64"], [value$="70"],
+      [value$="76"], [value$="82"], [value$="88"], [value$="94"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Antipasto  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="05"], [value$="11"], [value$="17"], [value$="23"],
+      [value$="29"], [value$="35"], [value$="41"], [value$="47"],
+      [value$="53"], [value$="59"], [value$="65"], [value$="71"],
+      [value$="77"], [value$="83"], [value$="89"], [value$="95"])) :is(#workskin > .preface.group > .notes.module:not(.end), #workskin:not(:has(> .preface.group > .notes.module:not(.end))) #chapter-1 .notes.module:not(.end)):before {
+  content: "\2014  Aperitivo  \2014";
+}
+
+/* Dessert-course names, chosen by the fic's last two digits. */
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="00"], [value$="01"], [value$="02"], [value$="03"],
+      [value$="04"], [value$="05"], [value$="06"], [value$="07"],
+      [value$="08"], [value$="09"], [value$="10"], [value$="11"],
+      [value$="12"], [value$="13"], [value$="14"], [value$="15"],
+      [value$="16"], [value$="17"], [value$="18"], [value$="19"],
+      [value$="20"], [value$="21"], [value$="22"], [value$="23"],
+      [value$="24"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Sorbet  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="25"], [value$="26"], [value$="27"], [value$="28"],
+      [value$="29"], [value$="30"], [value$="31"], [value$="32"],
+      [value$="33"], [value$="34"], [value$="35"], [value$="36"],
+      [value$="37"], [value$="38"], [value$="39"], [value$="40"],
+      [value$="41"], [value$="42"], [value$="43"], [value$="44"],
+      [value$="45"], [value$="46"], [value$="47"], [value$="48"],
+      [value$="49"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Savoureux  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="50"], [value$="51"], [value$="52"], [value$="53"],
+      [value$="54"], [value$="55"], [value$="56"], [value$="57"],
+      [value$="58"], [value$="59"], [value$="60"], [value$="61"],
+      [value$="62"], [value$="63"], [value$="64"], [value$="65"],
+      [value$="66"], [value$="67"], [value$="68"], [value$="69"],
+      [value$="70"], [value$="71"], [value$="72"], [value$="73"],
+      [value$="74"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Mizumono  \2014";
+}
+
+#main:has(:is(#kudo_commentable_id, #subscription_subscribable_id):is(
+      [value$="75"], [value$="76"], [value$="77"], [value$="78"],
+      [value$="79"], [value$="80"], [value$="81"], [value$="82"],
+      [value$="83"], [value$="84"], [value$="85"], [value$="86"],
+      [value$="87"], [value$="88"], [value$="89"], [value$="90"],
+      [value$="91"], [value$="92"], [value$="93"], [value$="94"],
+      [value$="95"], [value$="96"], [value$="97"], [value$="98"],
+      [value$="99"])):not(:has(ul.work.navigation li.chapter.next)) :is(#chapters > .chapter:last-child .end.notes.module, #workskin:not(:has(#chapters > .chapter:last-child .end.notes.module)) .afterword .end.notes.module):before {
+  content: "\2014  Dolce  \2014";
+}
+
+/* Comments: Freddie Lounds' site. Shows above the comment thread
+   once the comments are opened. */
+#comments_placeholder:before {
+  content: "\2014  Tattlecrime  \2014";
+  display: block;
+  font-size: .85em;
+  margin: .6em 0 1em;
+  text-align: center;
+}
+
+/* Footer headings: the footer is the menu. Counted from the right, so
+   it works whether or not the Customize column is there. */
+#footer ul.navigation > li.module > h4.heading:after {
+  display: block;
+  font-size: .72em;
+  margin-top: .25em;
+}
+#footer ul.navigation > li.module:nth-last-child(4) > h4.heading:after { content: "\00c0  la carte"; }
+#footer ul.navigation > li.module:nth-last-child(3) > h4.heading:after { content: "Le menu"; }
+#footer ul.navigation > li.module:nth-last-child(2) > h4.heading:after { content: "R\00e9servations"; }
+#footer ul.navigation > li.module:nth-last-child(1) > h4.heading:after { content: "La cuisine"; }
+
+/* A search with no results: the whole sea cliff, then the line centered
+   under it (images/cliff-wide.jpg in the GitHub repo, 750 x 421).
+   Words: the 1.8em. Space above the picture: the 1.6em.
+   Space between picture and words: the line-height 2. The 56.13% is the
+   picture's height divided by its width, so it is never cropped.
+   The picture and both lines of text are centered on the page. */
+#main[class*="search"] ul.navigation.actions + p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 750px;
+  text-align: center;
+}
+#main[class*="search"] ul.navigation.actions + p:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/cliff-wide.jpg");
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  clear: both;
+  color: #c6a769;
+  content: "Nothing on the menu tonight \003A\0028";
+  display: block;
+  font-size: 1.8em;
+  line-height: 2;
+  margin-top: 1.6em;
+  padding-top: 56.13%;
+  text-align: center;
+}
+
+
+/* 7c. PICTURES ----------------------------------------------------- */
+
+/* Home page, "Find your favorites": a small card, with Will and Winston
+   standing in its bottom-right corner so the flat bottom of the picture
+   sits right on the inner gold line, like a portrait set into a frame. The
+   tags keep to the left; a faint wine glow sits behind the picture.
+   The card grows taller as your favorites list grows: the tags wrap
+   inside the left side (the 9em of room kept free on the right), and
+   the picture stays pinned to the card's bottom-right corner at the
+   same size. To resize the picture, change the 12em by 11em box, and
+   keep the 9em of room and the 11em minimum height in step with it.
+   For a stronger glow, raise the .38. */
+.favorite {
+  background-color: #1f1117;
+  background-image: linear-gradient(90deg, rgba(31, 17, 23, 0) 45%, rgba(111, 26, 40, .38));
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box;
+  /* Space between the menu bar and the card: the 1.8em. */
+  margin-top: 1.8em !important;
+  min-height: 11em;
+  padding: .8em 9em .8em .8em;
+  position: relative;
+  z-index: 0;
+}
+/* The thin inner gold line, matching the Follow us box. */
+.favorite:before {
+  border: 1px solid #4a3a24;
+  bottom: .45em;
+  content: "";
+  left: .45em;
+  position: absolute;
+  right: .45em;
+  top: .45em;
+  z-index: -1;
+}
+.favorite:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/favorites.png");
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+  bottom: .52em;
+  content: "";
+  height: 11em;
+  position: absolute;
+  right: .52em;
+  width: 12em;
+}
+.favorite a.tag { position: relative; z-index: 1; }
+
+/* Comment box: one frame and one centered column. The writing area
+   itself carries the picture: Hannibal and the tablet sit behind your
+   words under a dark veil, so typing stays easy to read. The writing
+   area is cut to the picture's exact shape, so nothing is cropped or
+   stretched, and it grows and shrinks with the screen.
+
+   TO SET THE SHAPE: the 56.25% in the padding-top line below is the
+   picture's height divided by its width, times 100. A 1920 x 1080
+   picture is 56.25%; 1200 x 900 is 75%; 1000 x 1000 is 100%.
+   TO CHANGE THE VEIL: the .72 below (higher = darker and the picture
+   fainter; try .6 for a stronger picture).
+   TO CHANGE HOW WIDE THE BOX GETS on big screens: the 46em in the first
+   rule below. The whole box is capped there so the writing area does
+   not become taller than the screen. */
+#add_comment_placeholder form {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
+  outline: 0 !important;
+  padding: 1em !important;
+  text-align: center !important;
+}
+#add_comment_placeholder fieldset {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+#add_comment_placeholder p, #add_comment_placeholder div,
+#add_comment_placeholder dl, #add_comment_placeholder dd {
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  outline: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  text-align: center !important;
+  width: auto !important;
+}
+#add_comment_placeholder h4 {
+  margin: 0 0 .8em !important;
+  text-align: center !important;
+}
+#add_comment_placeholder :has(> a.help) { display: block !important; }
+
+/* The shape box: its height is a percent of its width, so it always
+   matches the picture. Anything else in this paragraph (the "characters
+   left" counter) drops just below the box, in the room left under it. */
+#add_comment_placeholder :has(> textarea) {
+  height: 0 !important;
+  margin-bottom: 2.2em !important;
+  padding-bottom: 0 !important;
+  padding-top: 56.25% !important;
+  position: relative !important;
+}
+#add_comment_placeholder textarea {
+  background-color: #060406 !important;
+  background-image: linear-gradient(rgba(6, 4, 6, .72), rgba(6, 4, 6, .72)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/comment-box.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100%, contain !important;
+  border: 1px solid #6b5530 !important;
+  bottom: 0 !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  height: 100% !important;
+  left: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  position: absolute !important;
+  text-align: left !important;
+  top: 0 !important;
+  width: 100% !important;
+}
+#add_comment_placeholder textarea:focus { border-color: #c6a769 !important; }
+
+/* The "your comment is empty" warning (also the "too long" one). The
+   writing area is a special shape, which squeezed AO3's pop-up into a
+   one-word-wide strip. It now runs the full width of the box, under it,
+   in the skin's error colors, and the counter and button move down to
+   make room while it shows. The room: the 5em. */
+#add_comment_placeholder span.LV_validation_message.LV_invalid {
+  background: #2a0d14 !important;
+  border: 1px solid #7a2433 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+  color: #f0c6cc !important;
+  left: 0 !important;
+  line-height: 1.35;
+  margin: .65em 0 0 !important;
+  padding: .4em .7em !important;
+  right: 0 !important;
+  text-align: center;
+}
+/* Its little arrow, centered. */
+#add_comment_placeholder span.LV_invalid:before {
+  border-color: #7a2433 transparent !important;
+  left: 50% !important;
+  margin-left: -.643em;
+}
+#add_comment_placeholder p:has(> span.LV_invalid) {
+  margin-bottom: 5em !important;
+}
+
+
+/* News heading on the home page: the Tattlecrime banner,
+   images/tattlecrime-bg.jpg (1546 x 404), with "News", the line and
+   "All News" drawn on top by the CSS below. Positions are percentages,
+   so they follow the picture at every width.
+     Text size: the 1.5em (News) and 1.05em (All News).
+     Height of the line: the 23.8% (from the bottom). Keep the two
+     "bottom: 24.5%" values just above it.
+     Gold: the three #f1d9a4 values.
+   The 26.13% is the picture's height divided by its width. */
+.splash div.news > h3.heading {
+  background-color: #4c1222 !important;
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/tattlecrime-bg.jpg") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  border: 0 !important;
+  box-sizing: border-box;
+  font-size: 1em !important;
+  height: 0 !important;
+  margin: .5em 0 .8em !important;
+  padding: 26.13% 0 0 !important;
+  position: relative;
+  width: 100% !important;
+}
+/* The line. */
+.splash div.news > h3.heading:after {
+  background: #f1d9a4;
+  bottom: 23.8%;
+  content: "";
+  height: 2px;
+  left: 3.4%;
+  position: absolute;
+  right: 4.5%;
+}
+.splash div.news > h3.heading span.title,
+.splash div.news > h3.heading span.link {
+  bottom: 24.5%;
+  float: none !important;
+  line-height: 1;
+  position: absolute;
+  white-space: nowrap;
+}
+.splash div.news > h3.heading span.title { left: 3.8%; }
+.splash div.news > h3.heading span.link { right: 5.3%; }
+.splash div.news > h3.heading span.title,
+.splash div.news > h3.heading span.link a:link,
+.splash div.news > h3.heading span.link a:visited {
+  color: #f1d9a4 !important;
+  font-family: Georgia, serif !important;
+  font-weight: normal;
+  letter-spacing: 0;
+  text-shadow: 0 1px 3px #14040a;
+}
+.splash div.news > h3.heading span.title { font-size: 1.5em; }
+.splash div.news > h3.heading span.link a:link,
+.splash div.news > h3.heading span.link a:visited {
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 1.05em;
+  text-decoration: none !important;
+}
+.splash div.news > h3.heading span.link a:hover,
+.splash div.news > h3.heading span.link a:focus {
+  color: #fff3d6 !important;
+}
+
+
+/* Known Issues page: a GIF between the title and the first update.
+   The picture is images/known-issues.gif in the GitHub repo
+   (245 x 180). To resize it, change the 180px height; the width
+   follows.
+   It lines up with the left edge of the text below, not the title.
+   AO3 centers that text in a column 72em wide, so the GIF sits in a
+   column of the same width. The .4762em resets the title's large text
+   size so the two "em"s match: it is 1 divided by the 2.1em page-title
+   size in section 1. Change one, change both. */
+#main[class*="known_issues"] > h2.heading:after {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/known-issues.gif");
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  display: block;
+  font-size: .4762em;
+  height: 180px;
+  margin: .63em auto .84em;
+  max-width: 72em;
+}
+
+
+/* Block a user and Mute a user. Each box is a picture in a gold
+   frame, cut to the picture's exact shape so nothing is cropped or
+   stretched: images/block-bg.jpg (1023 x 571) and images/mute-bg.jpg
+   (1078 x 1080). The title sits over the top edge, the name field in
+   the middle and the button in the bottom corner.
+   Fainter or stronger picture: the two "opacity" values (0 to 1).
+   Box width on wide screens: the 40em (Block) and 30em (Mute).
+   New picture shape: change its padding-top (height / width x 100). */
+#main form[action$="confirm_block"] fieldset,
+#main form[action$="confirm_mute"] fieldset {
+  border: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+  margin: 1em auto !important;
+  min-width: 0 !important;
+  padding: 1.05em 0 0 !important;
+  position: relative;
+}
+#main form[action$="confirm_block"] fieldset { max-width: 40em; }
+#main form[action$="confirm_mute"] fieldset { max-width: 30em; }
+#main form[action$="confirm_block"] fieldset legend,
+#main form[action$="confirm_mute"] fieldset legend {
+  left: .8em;
+  margin: 0 !important;
+  position: absolute !important;
+  top: 0;
+  z-index: 3;
+}
+/* The paragraph carries the gold frame and is the picture's shape: its
+   height is a percent of its width. */
+#main form[action$="confirm_block"] fieldset p,
+#main form[action$="confirm_mute"] fieldset p {
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+}
+#main form[action$="confirm_block"] fieldset p { padding-top: 55.82% !important; }
+#main form[action$="confirm_mute"] fieldset p { padding-top: 100.19% !important; }
+#main form[action$="confirm_block"] fieldset p:before,
+#main form[action$="confirm_mute"] fieldset p:before {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  bottom: 0;
+  content: "";
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+#main form[action$="confirm_block"] fieldset p:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/block-bg.jpg");
+  opacity: .75;
+}
+#main form[action$="confirm_mute"] fieldset p:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/mute-bg.jpg");
+  opacity: .65;
+}
+/* The name field, in the middle of the picture and a little
+   see-through. */
+#main form[action$="confirm_block"] fieldset p > ul.autocomplete,
+#main form[action$="confirm_mute"] fieldset p > ul.autocomplete,
+#main form[action$="confirm_block"] fieldset p > input[type="text"],
+#main form[action$="confirm_mute"] fieldset p > input[type="text"] {
+  background: rgba(12, 5, 8, .6) !important;
+  border: 1px solid #6b5530 !important;
+  bottom: 0;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  height: 2.2em !important;
+  left: 3%;
+  margin: auto 0 !important;
+  max-width: none !important;
+  position: absolute !important;
+  top: 0;
+  width: 94% !important;
+  z-index: 4;
+}
+#main form[action$="confirm_block"] ul.autocomplete input[type="text"],
+#main form[action$="confirm_mute"] ul.autocomplete input[type="text"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+#main form[action$="confirm_block"] fieldset p > span.submit,
+#main form[action$="confirm_mute"] fieldset p > span.submit {
+  bottom: .6em;
+  float: none !important;
+  margin: 0 !important;
+  position: absolute !important;
+  right: .6em;
+  z-index: 2;
+}
+
+
+/* 8. POPUPS AND AUTOCOMPLETE --------------------------------------- */
+
+/* Three painted boxes live here: the pop-up window, the bookmark form
+   that opens under a work, and Edit My Profile. Each rule is written
+   once, with :is() folding similar selectors together: "#modal :is(h2,
+   legend)" means the same as "#modal h2, #modal legend". Every fold
+   keeps exactly the specificity of the long form it replaced, so the
+   rules win and lose against each other as before. If you add to a
+   fold, add only the same kind of selector (all tags, or all
+   attributes), or one rule can start beating its neighbors. */
+
+.ui-dialog, .ui-widget-content, .ui-tooltip, .ui-menu, ul.ui-autocomplete {
+  background: #1a0e12 !important;
+  border-color: #6b5530 !important;
+  color: #d0c5b3 !important;
+}
+.ui-state-hover, .ui-state-focus, .ui-state-active {
+  background: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+/* BOOKMARK BOX ------------------------------------------------------
+   The right side of Primavera (Zephyrus seizing Chloris) sits behind
+   the whole box, under a wine-colored veil. Every layer inside the box
+   is see-through so the painting shows; the fields and buttons get
+   their own solid fills so the text stays easy to read.
+   More painting: lower the .74 below. Less: raise it.
+   Which part of the painting a wide box shows: the 12% (0 = top,
+   100 = bottom). The box is capped at 46em wide and centered. */
+#modal,
+dialog,
+[role="dialog"] {
+  background-color: #1a0e12 !important;
+  background-image: linear-gradient(rgba(26, 14, 18, .74), rgba(26, 14, 18, .74)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/popup-bg.jpeg") !important;
+  background-position: center, center 12% !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #d0c5b3 !important;
+  left: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
+  outline: 0 !important;
+  padding: .8em 1.2em !important;
+  right: 0 !important;
+}
+
+/* Everything inside lets the painting show through. */
+#modal *,
+dialog *,
+[role="dialog"] * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  text-shadow: none !important;
+}
+
+/* One frame only: no boxes inside the box, no focus rings on them. */
+#modal :is(div, form, fieldset, section, dl, dd),
+#modal :is(.content, .footer),
+dialog :is(div, form, fieldset, section, dl, dd),
+dialog :is(.content, .footer),
+[role="dialog"] :is(div, form, fieldset, section, dl, dd),
+[role="dialog"] :is(.content, .footer) {
+  border: 0 !important;
+  outline: 0 !important;
+}
+#modal :is(.content, .footer),
+dialog :is(.content, .footer),
+[role="dialog"] :is(.content, .footer) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#modal .footer,
+#modal footer,
+dialog .footer,
+dialog footer,
+[role="dialog"] .footer,
+[role="dialog"] footer {
+  border-top: 1px solid #6b5530 !important;
+  margin-top: .8em !important;
+  padding-top: .8em !important;
+}
+
+/* Section names (Notes, Your tags, Add to collections) and the title. */
+#modal :is(h2, h3, h4, h5, legend, dt),
+dialog :is(h2, h3, h4, h5, legend, dt),
+[role="dialog"] :is(h2, h3, h4, h5, legend, dt) {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+  padding-bottom: .2em !important;
+}
+#modal a:link,
+#modal a:visited,
+dialog a:link,
+dialog a:visited,
+[role="dialog"] a:link,
+[role="dialog"] a:visited { color: #c6a769 !important; }
+#modal a:hover,
+#modal a:focus,
+dialog a:hover,
+dialog a:focus,
+[role="dialog"] a:hover,
+[role="dialog"] a:focus { color: #f3e5c3 !important; }
+
+/* Fields: dark, with the same brass hairline as the comment box. */
+#modal :is(input, textarea, select),
+dialog :is(input, textarea, select),
+[role="dialog"] :is(input, textarea, select) {
+  background-color: #0c0508 !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+}
+#modal textarea,
+dialog textarea,
+[role="dialog"] textarea { width: 100% !important; }
+#modal :is(input, textarea, select):focus,
+dialog :is(input, textarea, select):focus,
+[role="dialog"] :is(input, textarea, select):focus { border-color: #c6a769 !important; }
+#modal input:is([type="checkbox"], [type="radio"]),
+dialog input:is([type="checkbox"], [type="radio"]),
+[role="dialog"] input:is([type="checkbox"], [type="radio"]) {
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+/* Buttons and the close button match the rest of the skin. */
+#modal input:is([type="submit"], [type="button"]),
+#modal button,
+#modal a.action:link,
+#modal a.action:visited,
+#modal .actions a:link,
+#modal .actions a:visited,
+#modal [class*="clos"],
+dialog input:is([type="submit"], [type="button"]),
+dialog button,
+dialog a.action:link,
+dialog a.action:visited,
+dialog .actions a:link,
+dialog .actions a:visited,
+dialog [class*="clos"],
+[role="dialog"] input:is([type="submit"], [type="button"]),
+[role="dialog"] button,
+[role="dialog"] a.action:link,
+[role="dialog"] a.action:visited,
+[role="dialog"] .actions a:link,
+[role="dialog"] .actions a:visited,
+[role="dialog"] [class*="clos"] {
+  background-color: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  color: #dccfae !important;
+}
+#modal input:is([type="submit"], [type="button"]):hover,
+#modal button:hover,
+#modal a.action:hover,
+#modal .actions a:hover,
+#modal [class*="clos"]:hover,
+dialog input:is([type="submit"], [type="button"]):hover,
+dialog button:hover,
+dialog a.action:hover,
+dialog .actions a:hover,
+dialog [class*="clos"]:hover,
+[role="dialog"] input:is([type="submit"], [type="button"]):hover,
+[role="dialog"] button:hover,
+[role="dialog"] a.action:hover,
+[role="dialog"] .actions a:hover,
+[role="dialog"] [class*="clos"]:hover {
+  background-color: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+
+/* BOOKMARK FORM ------------------------------------------------------
+   The form that opens under a work when you press Bookmark (it is not a
+   pop-up, so it needs its own rules). It gets the same treatment as the
+   Share box: Primavera behind it under a wine veil, one brass frame,
+   see-through layers, dark fields. More painting: lower the .74. Less:
+   raise it. Which part of the painting shows: the 12% (0 = top,
+   100 = bottom). The box is capped at 46em wide and centered. */
+form:is(.new_bookmark, .edit_bookmark),
+form:has(textarea[name="bookmark[notes]"]),
+form:has(#bookmark_notes) {
+  background-color: #1a0e12 !important;
+  background-image: linear-gradient(rgba(26, 14, 18, .74), rgba(26, 14, 18, .74)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/popup-bg.jpeg") !important;
+  background-position: center, center 12% !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  color: #d0c5b3 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
+  outline: 0 !important;
+  padding: 1em !important;
+}
+
+/* Every layer inside lets the painting show through. */
+form:is(.new_bookmark, .edit_bookmark) *,
+form:has(textarea[name="bookmark[notes]"]) *,
+form:has(#bookmark_notes) * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  text-shadow: none !important;
+}
+
+/* One frame only: no box inside the box. */
+form:is(.new_bookmark, .edit_bookmark) fieldset,
+form:has(textarea[name="bookmark[notes]"]) fieldset,
+form:has(#bookmark_notes) fieldset {
+  border: 0 !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+
+/* The title and the section names (Notes, Your tags, Add to collections). */
+form:is(.new_bookmark, .edit_bookmark) :is(h2, h3, h4, h5, legend, dt),
+form:has(textarea[name="bookmark[notes]"]) :is(h2, h3, h4, h5, legend, dt),
+form:has(#bookmark_notes) :is(h2, h3, h4, h5, legend, dt) {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+  padding-bottom: .2em !important;
+}
+form:is(.new_bookmark, .edit_bookmark) a:link,
+form:is(.new_bookmark, .edit_bookmark) a:visited,
+form:has(textarea[name="bookmark[notes]"]) a:link,
+form:has(textarea[name="bookmark[notes]"]) a:visited,
+form:has(#bookmark_notes) a:link,
+form:has(#bookmark_notes) a:visited { color: #c6a769 !important; }
+form:is(.new_bookmark, .edit_bookmark) a:hover,
+form:is(.new_bookmark, .edit_bookmark) a:focus,
+form:has(textarea[name="bookmark[notes]"]) a:hover,
+form:has(textarea[name="bookmark[notes]"]) a:focus,
+form:has(#bookmark_notes) a:hover,
+form:has(#bookmark_notes) a:focus { color: #f3e5c3 !important; }
+
+/* Fields: dark, with the same brass hairline as the comment box. */
+form:is(.new_bookmark, .edit_bookmark) :is(input, textarea, select),
+form:has(textarea[name="bookmark[notes]"]) :is(input, textarea, select),
+form:has(#bookmark_notes) :is(input, textarea, select) {
+  background-color: #0c0508 !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+}
+form:is(.new_bookmark, .edit_bookmark) textarea,
+form:is(.new_bookmark, .edit_bookmark) input:is([type="text"], [type="search"]),
+form:has(textarea[name="bookmark[notes]"]) textarea,
+form:has(textarea[name="bookmark[notes]"]) input:is([type="text"], [type="search"]),
+form:has(#bookmark_notes) textarea,
+form:has(#bookmark_notes) input:is([type="text"], [type="search"]) { width: 100% !important; }
+form:is(.new_bookmark, .edit_bookmark) :is(input, textarea, select):focus,
+form:has(textarea[name="bookmark[notes]"]) :is(input, textarea, select):focus,
+form:has(#bookmark_notes) :is(input, textarea, select):focus { border-color: #c6a769 !important; }
+form:is(.new_bookmark, .edit_bookmark) input:is([type="checkbox"], [type="radio"]),
+form:has(textarea[name="bookmark[notes]"]) input:is([type="checkbox"], [type="radio"]),
+form:has(#bookmark_notes) input:is([type="checkbox"], [type="radio"]) {
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+/* EDIT MY PROFILE -----------------------------------------------------
+   The Edit My Profile form was a big light-grey box. Now it is one dark
+   brass-framed panel with Hannibal cooking behind it, under a veil, with
+   see-through layers and dark fields, like the bookmark form. The
+   whole picture is shown (nothing is cropped); the panel is capped at
+   46em wide and centered in the space beside the left-hand menu, so
+   the picture stays a good size. (Width: the 46em in the first rule.) 
+   More picture: lower the .66 veil (and the .4 on the fields). Less
+   picture: raise them. */
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) {
+  background-color: #1a0e12 !important;
+  background-image: linear-gradient(rgba(26, 14, 18, .66), rgba(26, 14, 18, .66)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/hannibal-cooking.jpg") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100%, contain !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  color: #d0c5b3 !important;
+  display: block !important;
+  float: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 46em !important;
+  outline: 0 !important;
+  overflow: hidden !important;
+  padding: 1em !important;
+}
+
+/* Every layer inside lets the picture show through. */
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #d0c5b3 !important;
+  text-shadow: none !important;
+}
+
+/* One frame only: no box inside the box. */
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) fieldset {
+  border: 0 !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+
+/* No leftover frames: AO3 draws a white frame on one of the layers just
+   inside the form. The two layers under the form lose any frame; the
+   labels and the fields keep theirs. */
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) > *:not(input):not(textarea):not(select):not(button):not(legend),
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) > * > *:not(input):not(textarea):not(select):not(button):not(legend):not(dt):not(dd) {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+/* The labels (Title, About Me). */
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) :is(legend, dt, h3, h4) {
+  border-bottom: 1px solid #6b5530 !important;
+  color: #c6a769 !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+  padding-bottom: .2em !important;
+}
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:link,
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:visited { color: #c6a769 !important; }
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:hover,
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) a:focus { color: #f3e5c3 !important; }
+
+/* Fields: dark but see-through, with the same brass hairline as the
+   comment box. */
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) :is(input, textarea, select) {
+  background-color: rgba(12, 5, 8, .4) !important;
+  border: 1px solid #6b5530 !important;
+  box-sizing: border-box !important;
+  color: #e6dac6 !important;
+  max-width: 100% !important;
+}
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) textarea,
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) input[type="text"] { width: 100% !important; }
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) :is(input, textarea, select):focus { border-color: #c6a769 !important; }
+
+/* The Update button keeps its claret look. */
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) input[type="submit"],
+form:has(textarea:is([name*="about_me"], [id*="about_me"])) button {
+  background-color: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  color: #f3e5c3 !important;
+  width: auto !important;
+}
+
+/* Buttons and the close button match the rest of the skin. */
+form:is(.new_bookmark, .edit_bookmark) input:is([type="submit"], [type="button"]),
+form:is(.new_bookmark, .edit_bookmark) button,
+form:is(.new_bookmark, .edit_bookmark) a.action:link,
+form:is(.new_bookmark, .edit_bookmark) a.action:visited,
+form:is(.new_bookmark, .edit_bookmark) .actions a:link,
+form:is(.new_bookmark, .edit_bookmark) .actions a:visited,
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"],
+form:has(textarea[name="bookmark[notes]"]) input:is([type="submit"], [type="button"]),
+form:has(textarea[name="bookmark[notes]"]) button,
+form:has(textarea[name="bookmark[notes]"]) a.action:link,
+form:has(textarea[name="bookmark[notes]"]) a.action:visited,
+form:has(textarea[name="bookmark[notes]"]) .actions a:link,
+form:has(textarea[name="bookmark[notes]"]) .actions a:visited,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"],
+form:has(#bookmark_notes) input:is([type="submit"], [type="button"]),
+form:has(#bookmark_notes) button,
+form:has(#bookmark_notes) a.action:link,
+form:has(#bookmark_notes) a.action:visited,
+form:has(#bookmark_notes) .actions a:link,
+form:has(#bookmark_notes) .actions a:visited,
+form:has(#bookmark_notes) [class*="clos"] {
+  background-color: #2a161c !important;
+  border: 1px solid #5a2430 !important;
+  color: #dccfae !important;
+}
+form:is(.new_bookmark, .edit_bookmark) input:is([type="submit"], [type="button"]):hover,
+form:is(.new_bookmark, .edit_bookmark) button:hover,
+form:is(.new_bookmark, .edit_bookmark) a.action:hover,
+form:is(.new_bookmark, .edit_bookmark) .actions a:hover,
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"]:hover,
+form:has(textarea[name="bookmark[notes]"]) input:is([type="submit"], [type="button"]):hover,
+form:has(textarea[name="bookmark[notes]"]) button:hover,
+form:has(textarea[name="bookmark[notes]"]) a.action:hover,
+form:has(textarea[name="bookmark[notes]"]) .actions a:hover,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:hover,
+form:has(#bookmark_notes) input:is([type="submit"], [type="button"]):hover,
+form:has(#bookmark_notes) button:hover,
+form:has(#bookmark_notes) a.action:hover,
+form:has(#bookmark_notes) .actions a:hover,
+form:has(#bookmark_notes) [class*="clos"]:hover {
+  background-color: #6f1a28 !important;
+  border-color: #a8283b !important;
+  color: #fff3d6 !important;
+}
+
+
+/* The close button was boxed twice (its wrapper and the button inside
+   it). The wrapper now stays plain, so only the button has a box. */
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"]:has(:is(a, button, input)),
+form:is(.new_bookmark, .edit_bookmark) [class*="clos"]:has(:is(a, button, input)):hover,
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(:is(a, button, input)),
+form:has(textarea[name="bookmark[notes]"]) [class*="clos"]:has(:is(a, button, input)):hover,
+form:has(#bookmark_notes) [class*="clos"]:has(:is(a, button, input)),
+form:has(#bookmark_notes) [class*="clos"]:has(:is(a, button, input)):hover {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+
+/* SUGGESTION BOXES ----------------------------------------------------
+   The "Start typing for suggestions!" hint had AO3's white block behind
+   it and a white glow. The suggestion list is dark, except on the skin
+   form, where it is black on white. The item you are pointing at keeps
+   AO3's red highlight. */
+.autocomplete div.dropdown {
+  background: transparent !important;
+}
+.autocomplete .notice {
+  box-shadow: none !important;
+  color: #b9d0c0 !important;
+}
+.autocomplete div.dropdown ul {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  color: #e6dac6 !important;
+}
+#main form.skin .autocomplete div.dropdown ul {
+  background: #fff !important;
+  color: #000 !important;
+}
+#main form.skin .autocomplete div.dropdown li:not(.selected):not(:hover) {
+  color: #000 !important;
+}
+
+
+/* 9. HEADER ON DESKTOP ---------------------------------------------
+   Top to bottom: a solid greeting row, the picture banner, the menu
+   band. The picture (images/header-desktop.jpg) fills the banner's
+   height, sits against the right edge and fades into the header
+   color. The gold logo and the site name sit in the top-left corner.
+
+   Name position: the .8em in the padding line is the space above it,
+   the 1.5em the space to its left.
+
+   Banner height: the 13em (about 182px).
+   On a typical iPhone the picture is about 10.5em.
+   Name size: 2.1em (about 29px). Logo height 1.43em (42px), the same
+   as the original AO3 header. The logo's width follows its height
+   (height x 1.4625).
+   Name thickness: the .3px in text-shadow draws one gold copy just
+   beside the letters. Raise to .5px for heavier, or set 0 for the
+   font's own weight.
+   The phone add-on overrides all of this below 42em.
+   ------------------------------------------------------------------ */
+
+#header {
+  display: flex !important;
+  flex-direction: column;
+  max-width: none;
+}
+
+#header h1.heading {
+  align-items: flex-start;
+  background-color: #330e16 !important;
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/header-desktop.jpg") !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  background-size: auto 100% !important;
+  box-sizing: border-box !important;
+  clear: both !important;
+  display: flex !important;
+  float: none !important;
+  height: 13em !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: .8em 1.5em 0 !important;
+  position: relative !important;
+  width: auto !important;
+}
+
+#header h1.heading a:link, #header h1.heading a:visited {
+  align-items: center;
+  background: none !important;
+  border: 0 !important;
+  color: #f1d9a4 !important;
+  display: flex !important;
+  font-family: "Snell Roundhand", "Savoye LET", "Apple Chancery", "Edwardian Script ITC", "Monotype Corsiva", "Lucida Calligraphy", cursive !important;
+  font-size: 2.1em !important;
+  font-weight: normal !important;
+  letter-spacing: 0 !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  text-shadow: .3px 0 0 #f1d9a4, 0 1px 2px rgba(0, 0, 0, .6) !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  width: auto !important;
+}
+#header h1.heading a:hover, #header h1.heading a:focus {
+  color: #fff3d6 !important;
+}
+/* The gold AO3 logo, before the words. */
+#header h1.heading a:before {
+  background-image: url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/logo-gold.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  display: inline-block;
+  height: 1.43em;
+  margin-right: .33em;
+  width: 2.09em;
+}
+#header h1.heading a:after { content: none; }
+
+/* The greeting (avatar, Hi you, Post, Log Out): a solid row of its own
+   above the picture, so it covers none of it, with the avatar centered
+   on the name. These rules serve both desktop and phones.
+   Row color: the #1d0d14. Avatar size: the two 1.6em values. Space
+   beside the avatar: the .3em in section 2. */
+#header #greeting, #header #login {
+  background: #1d0d14 !important;
+  float: none !important;
+  left: auto !important;
+  margin: 0 !important;
+  order: -1;
+  padding: .3em .8em !important;
+  position: relative !important;
+  right: auto !important;
+  top: auto !important;
+  z-index: 6;
+}
+#header #greeting {
+  align-items: center;
+  display: flex !important;
+  justify-content: flex-end;
+}
+#header #login { text-align: right; }
+#header #greeting:after, #header #login:after { display: none !important; }
+#header #greeting ul.user, #header #login ul.user {
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#header #greeting p.icon {
+  float: none !important;
+  margin: 0 !important;
+  order: -1;
+  padding: 0 !important;
+}
+#header #greeting img.icon {
+  height: 1.6em;
+  width: 1.6em;
+}
+#header #greeting .navigation > li > a,
+#header #login .navigation > li > a {
+  padding-bottom: .25em !important;
+  padding-top: .25em !important;
+}
+
+/* The big red logo is gone; the name stands alone. */
+#header .heading img { display: none !important; }
+
+
+/* 10. ABUSE REPORT FORM --------------------------------------------
+   The form at the bottom of Policy Questions & Abuse Reports. AO3 makes
+   each row full width and then adds spacing on top, so on a phone the
+   fields ran past the box and lost their right edge. The rows now fit
+   inside, with the same space on both sides.
+
+   Behind the form: images/report-bg.jpg (upload it to the GitHub repo).
+   Fainter picture: raise the two .68 values. Stronger: lower them.
+   Box width on wide screens: the 30em. */
+#new_abuse_report fieldset {
+  background-color: #12080b !important;
+  background-image: linear-gradient(rgba(18, 8, 11, .68), rgba(18, 8, 11, .68)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/report-bg.jpg") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 30em !important;
+  padding: 1em !important;
+}
+#new_abuse_report legend {
+  border: 0 !important;
+  position: absolute !important;
+}
+#new_abuse_report dl {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#new_abuse_report dt, #new_abuse_report dd {
+  box-sizing: border-box !important;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: auto !important;
+}
+#new_abuse_report dt:not(.landmark) {
+  border-bottom: 1px solid #6b5530 !important;
+}
+/* Labels in brass, help text in bone (both were hard to read). */
+#new_abuse_report dt, #new_abuse_report dt label {
+  color: #d9bd7e !important;
+  font-style: italic;
+  text-shadow: 0 1px 3px #000;
+}
+#new_abuse_report dd, #new_abuse_report dd p {
+  color: #e6dac6 !important;
+  text-shadow: 0 1px 3px #000;
+}
+#new_abuse_report dd p {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#new_abuse_report dd input[type="text"],
+#new_abuse_report dd select,
+#new_abuse_report dd textarea {
+  background-color: rgba(12, 5, 8, .55) !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+#new_abuse_report dd.submit {
+  text-align: center !important;
+}
+
+
+/* 11. POSTING FORM (Post New Work, Edit Work, chapters) -------------
+   AO3 makes the boxes full width and then adds padding and a border on
+   top, so on a phone they ran off the right side. box-sizing keeps them
+   inside. AO3 also paints the text in required rows near-black
+   (#2a2a2a) and the required labels dark red; both vanished here. */
+.post.work textarea,
+.post.work input[type="text"]:not(.number),
+.post.work #work_rating_string,
+.post.work #work_language_id,
+.post.work #work_work_skin_id,
+.post.work dd fieldset.warnings,
+.post.work dd.category fieldset {
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+/* Archive Warnings box: the stag-headed figure in the witness chair,
+   faint behind the checkboxes. The picture is images/warnings-bg.jpg in
+   the GitHub repo. The whole picture always shows, and its edges are
+   already faded into the page color. Fainter: raise both .66 values.
+   Stronger: lower them. This also takes off AO3's white inner glow. */
+.post.work dd fieldset.warnings {
+  background-color: #12080b !important;
+  background-image: linear-gradient(rgba(18, 8, 11, .66), rgba(18, 8, 11, .66)), url("https://raw.githubusercontent.com/WillLecter97/ravenstag-skin/main/images/warnings-bg.jpg") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100%, contain !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+}
+.post.work dd fieldset.warnings ul,
+.post.work dd fieldset.warnings li,
+.post.work dd fieldset.warnings label {
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: 0 1px 3px #000;
+}
+/* Tag boxes were set in a little from the others. */
+.post.work ul.autocomplete,
+.post.work ul.autocomplete li.input {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Warnings list, fandom note, "characters left" and tag hints. */
+.post.work dd.required,
+.post.work .required .warnings,
+.post.work .required .autocomplete,
+.post.work .autocomplete .notice {
+  color: #d0c5b3 !important;
+}
+/* Required labels: a lighter rose red. To change it, edit the hex. */
+.post.work dt.required,
+.post.work dt.required label,
+.post.work legend.required {
+  color: #ec8a94 !important;
+}
+
+/* The tag suggestion list, dark so its pale text stays readable. */
+.post.work .autocomplete div.dropdown ul {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  color: #e6dac6 !important;
+}
+.post.work .autocomplete div.dropdown li:hover,
+.post.work .autocomplete div.dropdown li.selected {
+  background: #6f1a28 !important;
+  color: #fff3d6 !important;
+}
+
+
+/* 12. SUPPORT AND FEEDBACK FORM ------------------------------------
+   The form on Technical Support & Feedback. The fields were full width
+   with padding added on top, so they ran past the boxes and lost their
+   right edge. They now fit inside, and the boxes are centered and
+   framed in brass without AO3's white glow.
+   Box width on wide screens: the 30em. */
+#new_feedback fieldset {
+  background: #1a0e12 !important;
+  border: 1px solid #6b5530 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  float: none !important;
+  margin: 0 auto .8em !important;
+  max-width: 30em !important;
+  min-width: 0 !important;
+  padding: 1em !important;
+  width: 100% !important;
+}
+#new_feedback legend {
+  background: transparent !important;
+  border: 0 !important;
+  position: absolute !important;
+}
+#new_feedback dl {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#new_feedback dt, #new_feedback dd {
+  box-sizing: border-box !important;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: auto !important;
+}
+/* Labels in brass over a brass line, help text and counter in bone
+   (AO3's dark red and near-black could not be read). */
+#new_feedback dt:not(.landmark) {
+  border-bottom: 1px solid #6b5530 !important;
+}
+#new_feedback dt, #new_feedback dt label {
+  color: #c6a769 !important;
+  font-style: italic;
+}
+#new_feedback dd, #new_feedback dd p, #new_feedback dd span {
+  color: #d0c5b3 !important;
+}
+#new_feedback dd p {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#new_feedback input[type="text"],
+#new_feedback select,
+#new_feedback textarea {
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+#new_feedback p.submit {
+  float: none !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+
+/* 13. HOME PAGE ALIGNMENT (wide screens) ---------------------------
+   Lines up the two columns of the logged-in home page. The phone
+   add-on puts both margins back, because phones stack everything in
+   one column.
+
+   The News banner starts level with the favorites box. Keep the 1.8em
+   the same as the .favorite margin-top in section 7c. */
+.splash > div.favorite + div.news > h3.heading {
+  margin-top: 1.8em !important;
+}
+/* The Follow us box starts level with the line under "Is it later
+   already?". To move it up or down, change the 3.9em. It only moves
+   when it sits right beside that section. */
+.splash > div.readings + div.social.module {
+  margin-top: 3.9em !important;
+}
