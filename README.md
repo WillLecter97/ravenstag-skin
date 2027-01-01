@@ -1,21 +1,21 @@
 # 🦌 Ravenstag
 
-A dark, dressed-for-dinner, *Hannibal*-themed skin for Archive of Our Own. Wine-black, brass, bone, and a little blood.
+This is a dark, *Hannibal* themed skin for AO3. It's Wine red, Antique Gold, bone, and a little blood.
 
 ---
 
-##  How to get the skin (no coding needed)
+##  How to get the skin (no coding required)
 
-You need an AO3 account, and you need to be logged in. You will make **two skins**: the main one, then a small one that fixes the header on phones. You only press **Use** on the second one.
+You need an AO3 account and be logged in. You’ll need to make **two** skins (one main and one small for the header on a phone). You only hit the use button on the second one.
 
 ### Part 1: The main skin
 
-1. Open [**ravenstag-main.css**](ravenstag-main.css) (right-click or long-press to open it in a new tab).
-2. Press the **Copy raw file** button (the two overlapping squares, top right of the code).
+1. Open [**ravenstag-main.css**](ravenstag-main.css) (by right clicking or long pressing it).
+2. Hit the **copy raw file** button (the two overlapping squares at the top right
 3. Go to [AO3](https://archiveofourown.org) and log in.
-4. Click **Hi, (your name)!** at the top, then **My Dashboard**.
-5. Click **Skins**, then **Create Site Skin**.
-6. In **Title**, type `Ravenstag yourname` (use your own username). AO3 does not allow two skins with the same name.
+4. Click **Hi (your name)** -> **My Dashboard**
+5. Click on **skins** and then **create site skin**
+6. In the **title** put `Ravenstag yourname`. (AO3 won’t allow 2 skins with the same name use your own username if you want).
 7. Click inside the big **CSS** box and paste.
 8. Click **Submit**.
 
@@ -24,79 +24,79 @@ You need an AO3 account, and you need to be logged in. You will make **two skins
 ### Part 2: The phone header
 
 1. Open [**ravenstag-mobile.css**](ravenstag-mobile.css) and copy it the same way.
-2. On AO3, go back to **Skins** and click **Create Site Skin** again.
+2. Back at AO3 go to **skins** and click **create site skin** again.
 3. Title it `Ravenstag Mobile yourname`.
 4. Paste into the **CSS** box.
-5. Open **Advanced**. Under **Choose @media**, tick `only screen and (max-width: 42em)`.
-6. Still under **Advanced**, click **Add parent skin**. In the field that appears under the **Parent #1** field, type the name you chose in Part 1 (`Ravenstag yourname`) and select it from the suggestions.
+5. Go to **advanced** and under **choose @media** check the box that says `only screen and (max-width: 42em)`
+6. Still in advanced, click **Add parent skin** and in the field that appears under the **Parent #1** field, type what you called your first skin in part 1 and select it from the suggestions.
 7. Click **Submit**.
-8. Press **Use**.
+8. Now hit **Use**.
 
 **Done. Bon appétit.** 🍽️
 
-You get both skins at once: phones show the picture header, and computers show the slim banner.
+You will get the picture header for phones and the slim banner for computers.
 
-### Something looks wrong?
+### Something doesn’t look right?
 
 | Problem | Fix |
 |---|---|
-| No colors or pictures at all | Check that you are logged in and pressed **Use** on the **Mobile** skin. |
+| No colors or pictures | Check that you are logged in and pressed **Use** on the **Mobile** skin. |
 | Only the phone header changed, or only on a computer it looks plain | The Mobile skin is missing its parent. Edit it and add your Part 1 skin. |
 | The computer shows the big phone picture | Edit the Mobile skin and redo step 5 of Part 2. |
 | “Title has already been taken” | Pick a more unique name. |
 | I want the old AO3 back | Go to **Skins** and click **Revert to Default Skin**. |
 
-**Updating later:** open your skin on AO3, click **Edit**, delete everything in the CSS box, paste the new code, and click **Submit**.
+When you update later, go to your skin on AO3, edit it, delete all the css and paste the new code and click submit.
 
 ---
 
-##  A look around
+##  A tour
 
 ### Home page on a computer
 
-A slim picture banner, a *Find your favorites* card with Will and Winston, and the News heading dressed up as *Tattlecrime*.
+Slim picture banner, a Find your favourites card (with Will and Winston) and the News is now Tattlecrime.
 
 <img src="screenshots/desktop-header-mainpage.png" alt="Desktop home page with the picture banner, favorites card and Tattlecrime news heading" width="100%">
 
 ### Home page on a phone
 
-Phones get their own picture header, with the site name in gold script.
+The phones get a picture header and the site name in fancy gold script.
 
 <img src="screenshots/mobile-mainpage.jpeg" alt="Phone home page with the picture header" width="380">
 
 ### Phone Dashboard
 
-The mobile version of your Dashboard: the menu buttons frame Hannibal at his desk.
+Your mobile dashboard. The buttons surround Hannibal at his desk.
 
 <img src="screenshots/mobile-dashboard.jpeg" alt="Phone Dashboard with buttons around Hannibal at his desk" width="380">
 
 ### Title and first note
 
-Antlers sit on either side of the title. Above the first note is an appetizer course, named after an episode of the show. Each fic gets its own, picked from its ID number.
+Antlers on either side of the title and above the first note an appetiser (named after an episode of the show). Each story gets a different one based on its id number.
 
 <img src="screenshots/antlers-first-note.jpeg" alt="Work title between antlers, with a course name above the first note" width="380">
 
 ### End note and kudos
 
-The last end note gets a dessert course the same way. Below it, a chibi picture sits beside the kudos list.
+Last end note gets a dessert course (again named from the id number). Below this is a chibi pic and the kudos.
 
 <img src="screenshots/kudos-end-note.jpeg" alt="Dessert course name above the end note, buttons and kudos picture" width="380">
 
 ### Gilt frame
 
-A thin gold frame surrounds the box of tags and stats at the top of a fic. Works in lists get it too.
+There is a thin gilt frame around the tag/ stats box on a work (and works in a list).
 
 <img src="screenshots/gold-frame.jpeg" alt="Tag and stats box inside a gold frame" width="380">
 
 ### Comment box
 
-Hannibal and a very pink tablet wait behind your words while you type.
+Whilst you are typing your comment Hannibal and a very pink tablet are waiting.
 
 <img src="screenshots/comment-box.jpeg" alt="Comment box with artwork behind the writing area" width="380">
 
 ### Footer
 
-The footer reads like a menu, with a stag figure to see you out. *Bon appétit.*
+The footer now reads like a menu and the stag sees you out. *bon appétit*
 
 <img src="screenshots/footer.jpeg" alt="Footer with menu-style labels and a stag figure" width="380">
 
