@@ -28,7 +28,7 @@ You need an AO3 account, and you need to be logged in. You will make **two skins
 3. Title it `Ravenstag Mobile yourname`.
 4. Paste into the **CSS** box.
 5. Open **Advanced**. Under **Choose @media**, tick `only screen and (max-width: 42em)`.
-6. Still under **Advanced**, click **Add parent skin**. In the **Parent #1** field that appears, type the name you chose in Part 1 (`Ravenstag yourname`) and select it from the suggestions.
+6. Still under **Advanced**, click **Add parent skin**. In the field that appears under the **Parent #1** field, type the name you chose in Part 1 (`Ravenstag yourname`) and select it from the suggestions.
 7. Click **Submit**.
 8. Press **Use**.
 
